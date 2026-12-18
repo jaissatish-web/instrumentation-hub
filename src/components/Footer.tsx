@@ -39,8 +39,8 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <div className="mb-4 flex items-center gap-3">
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-semibold text-black"
-                style={{ background: "linear-gradient(135deg,#00b4ff,#00e676)", fontFamily: "var(--font-mono)" }}
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-semibold"
+                style={{ background: "#16223a", border: "1px solid rgba(148,163,184,.28)", color: "#5b9bff", fontFamily: "var(--font-mono)" }}
               >
                 IH
               </span>

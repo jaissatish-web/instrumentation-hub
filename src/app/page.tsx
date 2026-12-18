@@ -171,7 +171,7 @@ export default function HomePage() {
       <section
         aria-labelledby="about-satish"
         className="mt-10 rounded-[20px] border border-[var(--color-border)] p-5 sm:p-6"
-        style={{ background: "linear-gradient(160deg,#172842,#101b30)" }}
+        style={{ background: "#111a2c" }}
       >
         <p className="text-[11px] font-semibold uppercase tracking-[.16em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
           About the engineer
@@ -199,7 +199,7 @@ export default function HomePage() {
           ))}
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/about" className="flex min-h-[48px] items-center rounded-2xl bg-[var(--color-accent-blue)] px-6 font-semibold text-black active:scale-95">
+          <Link href="/about" className="flex min-h-[48px] items-center rounded-2xl bg-[var(--color-accent-blue)] px-6 font-semibold text-white active:scale-95">
             See portfolio →
           </Link>
           <a

@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg-primary: #060b16;
-  --color-bg-panel: #0a1426;
-  --color-bg-card: #12203c;
-  --color-bg-raise: #182c50;
-  --color-accent-blue: #00b4ff;
-  --color-accent-cyan: #00e5ff;
-  --color-accent-orange: #ff6b35;
-  --color-accent-green: #00e676;
-  --color-accent-red: #ff3d5c;
-  --color-accent-gold: #d4af37;
-  --color-text-primary: #f2f7ff;
-  --color-text-secondary: #b9cbe4;
-  --color-text-muted: #9db2d0;
-  --color-border: #2e4c7e;
-  --color-border-light: #3d639c;
+  --color-bg-primary: #0b1220;
+  --color-bg-panel: #0e1626;
+  --color-bg-card: #111a2c;
+  --color-bg-raise: #16223a;
+  --color-accent-blue: #3b82f6;
+  --color-accent-cyan: #5b9bff;
+  --color-accent-orange: #d97706;
+  --color-accent-green: #34d399;
+  --color-accent-red: #f87171;
+  --color-accent-gold: #d97706;
+  --color-text-primary: #e6edf7;
+  --color-text-secondary: #9fb0c6;
+  --color-text-muted: #7e90a9;
+  --color-border: rgba(148,163,184,.16);
+  --color-border-light: rgba(148,163,184,.28);
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -32,35 +32,35 @@ small{font-weight:400}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--color-bg-primary)}
 ::-webkit-scrollbar-thumb{background:var(--color-accent-blue);border-radius:2px}
-.glass{background:rgba(19,29,46,0.6);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(0,180,255,0.08)}
-.glass-card{background:rgba(26,39,68,0.5);backdrop-filter:blur(12px);border:1px solid rgba(0,180,255,0.06);transition:all 0.3s ease}
-.glass-card:hover{border-color:rgba(0,180,255,0.2);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,180,255,0.08)}
-.gradient-text{background:linear-gradient(135deg,#00b4ff,#00f0ff,#ff6b35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.gradient-blue{background:linear-gradient(135deg,#00b4ff,#00f0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.glow-blue{box-shadow:0 0 20px rgba(0,180,255,0.3)}
-.glow-cyan{box-shadow:0 0 20px rgba(0,240,255,0.3)}
-.glow-orange{box-shadow:0 0 20px rgba(255,107,53,0.3)}
-.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--color-accent-green);box-shadow:0 0 8px rgba(0,230,118,0.6);animation:pulse 2s ease-in-out infinite}
+.glass{background:rgba(11,18,32,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(148,163,184,.16)}
+.glass-card{background:var(--color-bg-card);border:1px solid rgba(148,163,184,.16);transition:border-color .25s ease,transform .25s ease}
+.glass-card:hover{border-color:rgba(148,163,184,.32);transform:translateY(-2px)}
+.gradient-text{color:var(--color-accent-cyan)}
+.gradient-blue{color:var(--color-accent-cyan)}
+.glow-blue{box-shadow:none}
+.glow-cyan{box-shadow:none}
+.glow-orange{box-shadow:none}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
-.orb-blue{width:400px;height:400px;background:rgba(0,180,255,0.08)}
-.orb-cyan{width:300px;height:300px;background:rgba(0,240,255,0.06)}
-.orb-orange{width:250px;height:250px;background:rgba(255,107,53,0.05)}
-.grid-pattern{background-image:linear-gradient(rgba(0,180,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,.03) 1px,transparent 1px);background-size:40px 40px}
+.orb-blue{width:400px;height:400px;background:rgba(59,130,246,.05)}
+.orb-cyan{width:300px;height:300px;background:rgba(59,130,246,.04)}
+.orb-orange{display:none}
+.grid-pattern{background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:40px 40px}
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
  .hub-card{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:20px;padding:20px;transition:all 0.3s ease;cursor:pointer}
-.hub-card:hover{border-color:rgba(0,180,255,0.3);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,180,255,0.06)}
+.hub-card:hover{border-color:rgba(148,163,184,.32);transform:translateY(-2px)}
 .hub-card .hub-icon{font-size:28px;margin-bottom:12px}
 .hub-card .hub-name{font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--color-text-primary);margin-bottom:6px}
 .hub-card .hub-count{font-family:var(--font-mono);font-size:11px;color:var(--color-accent-blue);margin-bottom:8px}
 .hub-card .hub-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
 .tool-card{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:20px;padding:20px;text-align:center;transition:all 0.3s ease}
-.tool-card:hover{border-color:rgba(0,180,255,0.3);transform:translateY(-3px)}
+.tool-card:hover{border-color:rgba(148,163,184,.32);transform:translateY(-2px)}
 .tool-card .tool-icon{font-size:32px;margin-bottom:10px}
 .tool-card .tool-name{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--color-text-primary);margin-bottom:4px}
 .tool-card .tool-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
 .article-card{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:20px;padding:20px;transition:all 0.3s ease}
-.article-card:hover{border-color:rgba(0,180,255,0.2);transform:translateY(-3px)}
+.article-card:hover{border-color:rgba(148,163,184,.32);transform:translateY(-2px)}
 .article-card .art-cat{font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-blue);margin-bottom:6px}
 .article-card .art-title{font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--color-text-primary);margin-bottom:6px;line-height:1.3}
 .article-card .art-meta{font-family:var(--font-mono);font-size:10px;color:var(--color-text-muted);display:flex;gap:12px}
@@ -85,7 +85,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 @keyframes vibPulse{from{opacity:.45}to{opacity:1}}
 .pid-line{stroke-dasharray:520;stroke-dashoffset:520;animation:pidDraw 1.6s ease forwards}
 @keyframes pidDraw{to{stroke-dashoffset:0}}
-.hero-shine{background-size:200% 100%;animation:heroShine 7s ease-in-out infinite}
+.hero-shine{}
 @keyframes heroShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 input[type="range"]{touch-action:manipulation}
 a,button{touch-action:manipulation}

@@ -39,8 +39,8 @@ export default function Navbar() {
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex min-h-[48px] items-center gap-3" aria-label="Instrumentation Smart Hub home">
           <span
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-semibold text-black"
-            style={{ background: "linear-gradient(135deg,#00b4ff,#00e676)", fontFamily: "var(--font-mono)" }}
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-semibold"
+            style={{ background: "#16223a", border: "1px solid rgba(148,163,184,.28)", color: "#5b9bff", fontFamily: "var(--font-mono)" }}
           >
             IH
           </span>
@@ -80,7 +80,7 @@ export default function Navbar() {
             href="https://www.linkedin.com/in/jaissatish/"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 flex min-h-[48px] items-center rounded-xl px-4 text-sm font-semibold text-black"
+            className="ml-2 flex min-h-[48px] items-center rounded-xl px-4 text-sm font-semibold text-white"
             style={{ background: "var(--color-accent-blue)" }}
           >
             in LinkedIn

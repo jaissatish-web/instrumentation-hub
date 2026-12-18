@@ -64,6 +64,7 @@ function SectionTitle({ children, sub, eyebrow }: { children: React.ReactNode; s
       {eyebrow ? <p className="mb-2 text-[11px] font-semibold uppercase tracking-[.16em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>{eyebrow}</p> : null}
       <h2 className="text-[clamp(25px,6.5vw,34px)] font-[650] leading-[1.15] tracking-[-0.02em] text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>{children}</h2>
       {sub ? <p className="mt-2 max-w-2xl text-base font-normal leading-[1.65] text-[var(--color-text-secondary)]">{sub}</p> : null}
+      <div className="mt-4 h-px w-full bg-[var(--color-border)]" aria-hidden="true" />
     </Reveal>
   );
 }
@@ -75,13 +76,13 @@ export default function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       {/* 1 HERO */}
-      <section className="hero-shine relative -mx-4 overflow-hidden px-4 pb-10 pt-10 sm:-mx-6 sm:px-6 sm:pt-14" style={{ background: "linear-gradient(135deg,#06283d 0%,#0a1f4d 38%,#2a1052 72%,#4d1608 100%)" }}>
+      <section className="relative -mx-4 overflow-hidden border-b border-[var(--color-border)] px-4 pb-10 pt-10 sm:-mx-6 sm:px-6 sm:pt-14" style={{ background: "radial-gradient(720px 340px at 18% -10%, rgba(59,130,246,.14), transparent 62%), #0e1626" }}>
         <div className="orb orb-cyan" style={{ top: "-20%", right: "-10%" }} />
         <div className="relative">
           <div className="flex items-center gap-4">
-            <div className="flex h-20 w-20 flex-none items-center justify-center rounded-[20px] text-3xl font-bold text-black shadow-2xl sm:h-24 sm:w-24" style={{ background: "linear-gradient(135deg,#00e5ff,#00e676 55%,#ffb020)", fontFamily: "var(--font-display)" }} aria-label="Satish Kumar Jaiswal monogram">SJ</div>
+            <div className="flex h-20 w-20 flex-none items-center justify-center rounded-[20px] text-3xl font-bold sm:h-24 sm:w-24" style={{ background: "#16223a", border: "1px solid rgba(148,163,184,.28)", color: "#5b9bff", fontFamily: "var(--font-display)" }} aria-label="Satish Kumar Jaiswal monogram">SJ</div>
             <div className="min-w-0">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#00e676]/50 bg-black/30 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.12em] text-[#00e676]"><span className="pulse-dot" /> Open to GCC senior roles</p>
+              <p className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-light)] bg-[var(--color-bg-card)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.12em] text-[#34d399]"><span className="pulse-dot" /> Open to GCC senior roles</p>
               <p className="mt-2 text-sm font-medium text-[#c9d9ef]">📍 Saudi Arabia · NEOM · 15+ yrs GCC &amp; Asia</p>
             </div>
           </div>
@@ -89,19 +90,19 @@ export default function AboutPage() {
           <p className="mt-3 text-[clamp(19px,5.4vw,28px)] leading-snug"><RotatingTitles titles={TITLES} /></p>
           <p className="mt-4 max-w-3xl text-base font-normal leading-[1.65] text-[#e2edfb] sm:text-lg">Senior / Lead I&amp;C Commissioning &amp; Maintenance Engineer | AI-Enabled Startup, FAT/SAT &amp; Dashboards | NEOM | ICSS, DCS/SIS/ESD/F&amp;G | PMC/EPC Refinery, Oil &amp; Gas, Power | 15+ Yrs GCC &amp; Asia</p>
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="text-sm font-semibold uppercase tracking-wide text-[#00e676]">Open to:</span>
-            {OPEN_TO.map((c) => <span key={c} className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 bg-black/30 px-4 text-sm font-medium text-white">{c}</span>)}
+            <span className="text-sm font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">Open to:</span>
+            {OPEN_TO.map((c) => <span key={c} className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--color-border-light)] bg-[#16223a] px-4 text-sm font-medium text-white">{c}</span>)}
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noreferrer" className="flex min-h-[52px] items-center rounded-2xl bg-[#00e5ff] px-6 text-base font-semibold text-black active:scale-95">Connect on LinkedIn</a>
-            <Link href="/tools" className="flex min-h-[52px] items-center rounded-2xl border border-white/40 px-6 text-base font-semibold text-white active:scale-95">See my field tools</Link>
+            <a href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noreferrer" className="flex min-h-[52px] items-center rounded-2xl bg-[#3b82f6] px-6 text-base font-semibold text-white active:scale-95">Connect on LinkedIn</a>
+            <Link href="/tools" className="flex min-h-[52px] items-center rounded-2xl border border-[var(--color-border-light)] px-6 text-base font-semibold text-white active:scale-95">See my field tools</Link>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {[
-              { v: <Counter to={67} suffix="k+" />, l: "Cumulative loop checks", c: "#00e5ff" },
-              { v: <Counter to={99.2} suffix="%" decimals={1} />, l: "First-pass at NEOM", c: "#00e676" },
-              { v: <Counter to={85} suffix="+" />, l: "Team coordinated", c: "#ffb020" },
-              { v: <Counter to={15} suffix="+" />, l: "Years GCC & Asia", c: "#ff6b35" },
+              { v: <Counter to={67} suffix="k+" />, l: "Cumulative loop checks", c: "#5b9bff" },
+              { v: <Counter to={99.2} suffix="%" decimals={1} />, l: "First-pass at NEOM", c: "#5b9bff" },
+              { v: <Counter to={85} suffix="+" />, l: "Team coordinated", c: "#5b9bff" },
+              { v: <Counter to={15} suffix="+" />, l: "Years GCC & Asia", c: "#5b9bff" },
             ].map((s) => (
               <div key={s.l} className="flex h-full flex-col items-center justify-center rounded-[20px] border border-white/15 bg-black/35 p-5 text-center">
                 <div className="text-3xl font-bold tabular-nums sm:text-4xl" style={{ color: s.c, fontFamily: "var(--font-display)" }}>{s.v}</div>
@@ -132,14 +133,14 @@ export default function AboutPage() {
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {EXPERTISE.map((e, i) => (
             <Reveal key={e.name} delay={(i % 2) * 70} className="h-full">
-              <article className="flex h-full flex-col rounded-[20px] border bg-[var(--color-bg-card)] p-5" style={{ borderColor: `${e.color}59` }}>
+              <article className="flex h-full flex-col rounded-[20px] border bg-[var(--color-bg-card)] p-5" >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl text-2xl" style={{ background: `${e.color}22` }} aria-hidden="true">{e.icon}</span>
-                  <h3 className="text-lg font-semibold leading-snug tracking-[-0.01em]" style={{ color: e.color }}>{e.name}</h3>
+                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl text-2xl" style={{ background: "#16223a", border: "1px solid rgba(148,163,184,.16)" }} aria-hidden="true">{e.icon}</span>
+                  <h3 className="text-lg font-semibold leading-snug tracking-[-0.01em] text-[var(--color-text-primary)]">{e.name}</h3>
                 </div>
                 <p className="mt-3 text-base font-normal leading-[1.65] text-[var(--color-text-secondary)]">{e.desc}</p>
                 <ul className="mt-3 space-y-1.5">
-                  {e.points.map((p) => <li key={p} className="flex gap-2 text-sm font-medium leading-[1.6] text-[var(--color-text-primary)]"><span style={{ color: e.color }}>▸</span>{p}</li>)}
+                  {e.points.map((p) => <li key={p} className="flex gap-2 text-sm font-medium leading-[1.6] text-[var(--color-text-primary)]"><span className="text-[var(--color-accent-cyan)]">▸</span>{p}</li>)}
                 </ul>
               </article>
             </Reveal>
@@ -164,14 +165,14 @@ export default function AboutPage() {
         <div className="relative mt-6 space-y-4 border-l-2 border-[var(--color-border)] pl-5 sm:pl-7">
           {JOURNEY.map((j, i) => (
             <Reveal key={j.when + j.role} delay={i * 40}>
-              <article className="relative rounded-[20px] border bg-[var(--color-bg-card)] p-5" style={{ borderColor: `${j.color}59` }}>
-                <span className="absolute -left-[27px] top-6 h-3.5 w-3.5 rounded-full sm:-left-[35px]" style={{ background: j.color, boxShadow: `0 0 12px ${j.color}` }} />
-                <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: j.color }}>{j.when}</p>
+              <article className="relative rounded-[20px] border bg-[var(--color-bg-card)] p-5" >
+                <span className="absolute -left-[27px] top-6 h-3.5 w-3.5 rounded-full sm:-left-[35px]" style={{ background: "#3b82f6" }} />
+                <p className="text-sm font-semibold uppercase tracking-wide text-[var(--color-accent-cyan)]">{j.when}</p>
                 <h3 className="mt-1 text-lg font-semibold leading-snug tracking-[-0.01em] text-[var(--color-text-primary)]">{j.role}</h3>
                 <p className="mt-1 text-base font-medium leading-[1.6] text-[var(--color-text-secondary)]">{j.where}</p>
-                <p className="mt-2 inline-block rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-black" style={{ background: j.color }}>{j.tag}</p>
+                <p className="mt-2 inline-block rounded-full border border-[var(--color-border-light)] bg-[#16223a] px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">{j.tag}</p>
                 <ul className="mt-3 space-y-2">
-                  {j.bullets.map((b) => <li key={b} className="flex gap-2 text-base font-normal leading-[1.65] text-[var(--color-text-secondary)]"><span className="flex-none font-semibold" style={{ color: j.color }}>▸</span>{b}</li>)}
+                  {j.bullets.map((b) => <li key={b} className="flex gap-2 text-base font-normal leading-[1.65] text-[var(--color-text-secondary)]"><span className="flex-none font-semibold text-[var(--color-accent-cyan)]">▸</span>{b}</li>)}
                 </ul>
               </article>
             </Reveal>
@@ -186,9 +187,9 @@ export default function AboutPage() {
           {SYSTEMS.map((g, i) => (
             <Reveal key={g.group} delay={(i % 2) * 70} className="h-full">
               <div className="flex h-full flex-col rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5">
-                <h3 className="text-base font-semibold uppercase tracking-wide" style={{ color: g.color }}>{g.group}</h3>
+                <h3 className="text-base font-semibold uppercase tracking-wide text-[var(--color-text-primary)]">{g.group}</h3>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {g.items.map((s) => <span key={s} className="inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-medium text-[var(--color-text-primary)]" style={{ borderColor: `${g.color}59`, background: `${g.color}14` }}>{s}</span>)}
+                  {g.items.map((s) => <span key={s} className="inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-medium text-[var(--color-text-primary)]" style={{ borderColor: "rgba(148,163,184,.16)", background: "#16223a" }}>{s}</span>)}
                 </div>
               </div>
             </Reveal>
@@ -202,8 +203,8 @@ export default function AboutPage() {
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {PROJECTS.map((p, i) => (
             <Reveal key={p.name} delay={(i % 2) * 70} className="h-full">
-              <a href={p.href} target={p.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="block flex h-full flex-col rounded-[20px] border bg-[var(--color-bg-card)] p-5 active:scale-[.98]" style={{ borderColor: `${p.color}59` }}>
-                <h3 className="text-xl font-semibold tracking-[-0.01em]" style={{ color: p.color }}>{p.name}</h3>
+              <a href={p.href} target={p.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="block flex h-full flex-col rounded-[20px] border bg-[var(--color-bg-card)] p-5 active:scale-[.98]" >
+                <h3 className="text-xl font-semibold tracking-[-0.01em] text-[var(--color-text-primary)]">{p.name}</h3>
                 <p className="mt-2 max-w-2xl text-base font-normal leading-[1.65] text-[var(--color-text-secondary)]">{p.desc}</p>
                 <p className="mt-auto flex min-h-[44px] items-center pt-4 text-base font-semibold text-[var(--color-text-primary)]">{p.cta}</p>
               </a>
@@ -217,7 +218,7 @@ export default function AboutPage() {
         <SectionTitle eyebrow="Education">Education</SectionTitle>
         <Reveal>
           <div className="mt-5 flex items-center gap-4 rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5">
-            <span className="flex h-16 w-16 flex-none items-center justify-center rounded-[20px] bg-[#ffb020]/15 text-4xl" aria-hidden="true">🎓</span>
+            <span className="flex h-16 w-16 flex-none items-center justify-center rounded-[20px] bg-[#16223a] border border-[var(--color-border)] text-4xl" aria-hidden="true">🎓</span>
             <div>
               <h3 className="text-lg font-semibold leading-snug tracking-[-0.01em] text-[var(--color-text-primary)]">B.Tech — Electronics &amp; Communication Engineering</h3>
               <p className="mt-1 text-base text-[var(--color-text-secondary)]">Uttar Pradesh Technical University (UPTU), India · 2012</p>
@@ -241,12 +242,12 @@ export default function AboutPage() {
           ))}
         </div>
         <Reveal>
-          <div className="hero-shine mt-6 rounded-[20px] p-5 sm:p-6" style={{ background: "linear-gradient(135deg,#06384d,#123a7a 55%,#3d1454)" }}>
+          <div className="mt-6 rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 sm:p-6">
             <h2 className="text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl" style={{ fontFamily: "var(--font-display)" }}>Need a loop, a system, a startup — done right first time?</h2>
             <p className="mt-2 max-w-2xl text-base font-normal leading-[1.65] text-[#e2edfb]">67,000+ loops · 99.2% first-pass at NEOM · 85+ team led · open to Saudi Arabia, UAE, Qatar, Oman and Kuwait. Let us talk on LinkedIn.</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noreferrer" className="inline-flex min-h-[52px] items-center rounded-2xl bg-[#00e676] px-6 text-base font-semibold text-black active:scale-95">Message Satish on LinkedIn →</a>
-              <Link href="/tools" className="inline-flex min-h-[52px] items-center rounded-2xl border border-white/40 px-6 text-base font-semibold text-white active:scale-95">Try my field tools</Link>
+              <a href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noreferrer" className="inline-flex min-h-[52px] items-center rounded-2xl bg-[#3b82f6] px-6 text-base font-semibold text-white active:scale-95">Message Satish on LinkedIn →</a>
+              <Link href="/tools" className="inline-flex min-h-[52px] items-center rounded-2xl border border-[var(--color-border-light)] px-6 text-base font-semibold text-white active:scale-95">Try my field tools</Link>
             </div>
           </div>
         </Reveal>
