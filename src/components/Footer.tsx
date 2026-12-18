@@ -39,25 +39,25 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <div className="mb-4 flex items-center gap-3">
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-black text-black"
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-semibold text-black"
                 style={{ background: "linear-gradient(135deg,#00b4ff,#00e676)", fontFamily: "var(--font-mono)" }}
               >
                 IH
               </span>
-              <span className="text-sm font-black text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+              <span className="text-sm font-semibold text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
                 Instrumentation Smart Hub
               </span>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-[var(--color-text-secondary)]">
               Free field tools and clear instrumentation learning, built by a working I&amp;C engineer.
             </p>
-            <p className="mt-3 text-sm font-bold text-[var(--color-text-primary)]">
+            <p className="mt-3 text-sm font-medium text-[var(--color-text-primary)]">
               26 tools · 21 articles · 1 live hub · 15+ years field experience
             </p>
           </div>
           {groups.map((g) => (
             <nav key={g.title} aria-label={g.title}>
-              <h2 className="mb-3 text-[11px] font-black uppercase tracking-[.12em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
+              <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-[.12em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
                 {g.title}
               </h2>
               <ul className="space-y-1">

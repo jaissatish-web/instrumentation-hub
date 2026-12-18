@@ -58,11 +58,12 @@ const jsonLd = {
 };
 const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 
-function SectionTitle({ children, sub }: { children: React.ReactNode; sub?: string }) {
+function SectionTitle({ children, sub, eyebrow }: { children: React.ReactNode; sub?: string; eyebrow?: string }) {
   return (
     <Reveal>
-      <h2 className="text-[clamp(26px,7vw,36px)] font-black leading-tight text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>{children}</h2>
-      {sub ? <p className="mt-2 text-base leading-relaxed text-[var(--color-text-secondary)]">{sub}</p> : null}
+      {eyebrow ? <p className="mb-2 text-[11px] font-semibold uppercase tracking-[.16em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>{eyebrow}</p> : null}
+      <h2 className="text-[clamp(25px,6.5vw,34px)] font-[650] leading-[1.15] tracking-[-0.02em] text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>{children}</h2>
+      {sub ? <p className="mt-2 max-w-2xl text-base font-normal leading-[1.65] text-[var(--color-text-secondary)]">{sub}</p> : null}
     </Reveal>
   );
 }
@@ -78,22 +79,22 @@ export default function AboutPage() {
         <div className="orb orb-cyan" style={{ top: "-20%", right: "-10%" }} />
         <div className="relative">
           <div className="flex items-center gap-4">
-            <div className="flex h-20 w-20 flex-none items-center justify-center rounded-3xl text-3xl font-black text-black shadow-2xl sm:h-24 sm:w-24" style={{ background: "linear-gradient(135deg,#00e5ff,#00e676 55%,#ffb020)", fontFamily: "var(--font-display)" }} aria-label="Satish Kumar Jaiswal monogram">SJ</div>
+            <div className="flex h-20 w-20 flex-none items-center justify-center rounded-[20px] text-3xl font-bold text-black shadow-2xl sm:h-24 sm:w-24" style={{ background: "linear-gradient(135deg,#00e5ff,#00e676 55%,#ffb020)", fontFamily: "var(--font-display)" }} aria-label="Satish Kumar Jaiswal monogram">SJ</div>
             <div className="min-w-0">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#00e676]/50 bg-black/30 px-3 py-1.5 text-[11px] font-black uppercase tracking-[.12em] text-[#00e676]"><span className="pulse-dot" /> Open to GCC senior roles</p>
-              <p className="mt-2 text-sm font-bold text-[#b9cbe4]">📍 Saudi Arabia · NEOM · 15+ yrs GCC &amp; Asia</p>
+              <p className="inline-flex items-center gap-2 rounded-full border border-[#00e676]/50 bg-black/30 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.12em] text-[#00e676]"><span className="pulse-dot" /> Open to GCC senior roles</p>
+              <p className="mt-2 text-sm font-medium text-[#c9d9ef]">📍 Saudi Arabia · NEOM · 15+ yrs GCC &amp; Asia</p>
             </div>
           </div>
-          <h1 className="mt-6 text-[clamp(34px,9.5vw,60px)] font-black leading-[1.02] text-white" style={{ fontFamily: "var(--font-display)" }}>Satish Kumar <span className="gradient-text">Jaiswal</span></h1>
+          <h1 className="mt-6 text-[clamp(34px,9.5vw,60px)] font-bold leading-[1.05] tracking-[-0.025em] text-white" style={{ fontFamily: "var(--font-display)" }}>Satish Kumar <span className="gradient-text">Jaiswal</span></h1>
           <p className="mt-3 text-[clamp(19px,5.4vw,28px)] leading-snug"><RotatingTitles titles={TITLES} /></p>
-          <p className="mt-4 max-w-3xl text-base font-semibold leading-relaxed text-[#d7e6fa] sm:text-lg">Senior / Lead I&amp;C Commissioning &amp; Maintenance Engineer | AI-Enabled Startup, FAT/SAT &amp; Dashboards | NEOM | ICSS, DCS/SIS/ESD/F&amp;G | PMC/EPC Refinery, Oil &amp; Gas, Power | 15+ Yrs GCC &amp; Asia</p>
+          <p className="mt-4 max-w-3xl text-base font-normal leading-[1.65] text-[#e2edfb] sm:text-lg">Senior / Lead I&amp;C Commissioning &amp; Maintenance Engineer | AI-Enabled Startup, FAT/SAT &amp; Dashboards | NEOM | ICSS, DCS/SIS/ESD/F&amp;G | PMC/EPC Refinery, Oil &amp; Gas, Power | 15+ Yrs GCC &amp; Asia</p>
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="text-sm font-black uppercase tracking-wide text-[#00e676]">Open to:</span>
-            {OPEN_TO.map((c) => <span key={c} className="rounded-full border border-white/25 bg-black/30 px-3.5 py-2 text-sm font-bold text-white">{c}</span>)}
+            <span className="text-sm font-semibold uppercase tracking-wide text-[#00e676]">Open to:</span>
+            {OPEN_TO.map((c) => <span key={c} className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 bg-black/30 px-4 text-sm font-medium text-white">{c}</span>)}
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noreferrer" className="flex min-h-[52px] items-center rounded-2xl bg-[#00e5ff] px-6 text-base font-black text-black active:scale-95">Connect on LinkedIn</a>
-            <Link href="/tools" className="flex min-h-[52px] items-center rounded-2xl border-2 border-white/40 px-6 text-base font-black text-white active:scale-95">See my field tools</Link>
+            <a href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noreferrer" className="flex min-h-[52px] items-center rounded-2xl bg-[#00e5ff] px-6 text-base font-semibold text-black active:scale-95">Connect on LinkedIn</a>
+            <Link href="/tools" className="flex min-h-[52px] items-center rounded-2xl border border-white/40 px-6 text-base font-semibold text-white active:scale-95">See my field tools</Link>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {[
@@ -102,21 +103,21 @@ export default function AboutPage() {
               { v: <Counter to={85} suffix="+" />, l: "Team coordinated", c: "#ffb020" },
               { v: <Counter to={15} suffix="+" />, l: "Years GCC & Asia", c: "#ff6b35" },
             ].map((s) => (
-              <div key={s.l} className="rounded-3xl border border-white/15 bg-black/35 p-4">
-                <div className="text-3xl font-black sm:text-4xl" style={{ color: s.c, fontFamily: "var(--font-display)" }}>{s.v}</div>
-                <div className="mt-1 text-sm font-bold text-[#d7e6fa]">{s.l}</div>
+              <div key={s.l} className="flex h-full flex-col items-center justify-center rounded-[20px] border border-white/15 bg-black/35 p-5 text-center">
+                <div className="text-3xl font-bold tabular-nums sm:text-4xl" style={{ color: s.c, fontFamily: "var(--font-display)" }}>{s.v}</div>
+                <div className="mt-1 text-sm font-medium leading-snug text-[#d7e6fa]">{s.l}</div>
               </div>
             ))}
           </div>
-          <p className="mt-4 text-sm font-bold text-[#b9cbe4]">50,000+ loops at NEOM · 8+ mega-projects · 4 countries · English fluent · Hindi native</p>
+          <p className="mt-4 text-sm font-medium leading-[1.65] text-[#c9d9ef]">50,000+ loops at NEOM · 8+ mega-projects · 4 countries · English fluent · Hindi native</p>
         </div>
       </section>
 
       {/* 2 ABOUT */}
-      <section className="pt-12">
-        <SectionTitle sub="The same story as my LinkedIn — website and profile match, fact for fact.">About <span className="gradient-text">me</span></SectionTitle>
+      <section className="pt-10">
+        <SectionTitle eyebrow="Profile" sub="The same story as my LinkedIn — website and profile match, fact for fact.">About <span className="gradient-text">me</span></SectionTitle>
         <Reveal>
-          <div className="mt-5 space-y-4 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 text-base leading-relaxed text-[var(--color-text-secondary)] sm:p-7 sm:text-lg">
+          <div className="mt-5 space-y-4 rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 text-base font-normal leading-[1.65] text-[var(--color-text-secondary)] sm:p-6 sm:text-[17px]">
             <p><b className="text-[var(--color-text-primary)]">Senior / Lead Instrumentation &amp; Control engineer with 15+ years across GCC and Asia</b> — pre-commissioning, commissioning, startup, functional testing, loop testing, maintenance and reliability for refinery, oil &amp; gas, petrochemical, alumina, power and green hydrogen plants.</p>
             <p>Currently supporting the <b className="text-[var(--color-text-primary)]">NEOM Green Hydrogen Complex, Saudi Arabia</b> — the world&apos;s largest green hydrogen facility — where I have managed <b className="text-[var(--color-text-primary)]">50,000+ loop checks at 99.2% first-pass accuracy</b> and coordinated <b className="text-[var(--color-text-primary)]">85+ supervisors and technicians</b> across ICSS, DCS, SIS/ESD, F&amp;G, electrolyser and third-party vendor packages.</p>
             <p>Before NEOM, five-plus years at <b className="text-[var(--color-text-primary)]">NSRP Vietnam (200,000 BPD)</b>, Asia&apos;s largest single-train refinery — progressing from I&amp;C Engineer to Assistant Superintendent across utilities, steam and gas turbines, boilers and process units — and direct <b className="text-[var(--color-text-primary)]">ADNOC project delivery in Abu Dhabi</b> with Hyundai (TAKREER Base Oil) and Bechtel (Al Taweelah Alumina).</p>
@@ -126,19 +127,19 @@ export default function AboutPage() {
       </section>
 
       {/* 3 EXPERTISE */}
-      <section className="pt-12">
-        <SectionTitle sub="Balanced identity — not loop-test only. Eight strengths, each proven on mega-projects.">What I can <span className="gradient-text">do</span></SectionTitle>
+      <section className="pt-10">
+        <SectionTitle eyebrow="Expertise" sub="Balanced identity — not loop-test only. Eight strengths, each proven on mega-projects.">What I can <span className="gradient-text">do</span></SectionTitle>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {EXPERTISE.map((e, i) => (
-            <Reveal key={e.name} delay={(i % 2) * 70}>
-              <article className="h-full rounded-3xl border bg-[var(--color-bg-card)] p-5" style={{ borderColor: e.color }}>
+            <Reveal key={e.name} delay={(i % 2) * 70} className="h-full">
+              <article className="flex h-full flex-col rounded-[20px] border bg-[var(--color-bg-card)] p-5" style={{ borderColor: `${e.color}59` }}>
                 <div className="flex items-center gap-3">
                   <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl text-2xl" style={{ background: `${e.color}22` }} aria-hidden="true">{e.icon}</span>
-                  <h3 className="text-lg font-black leading-snug" style={{ color: e.color }}>{e.name}</h3>
+                  <h3 className="text-lg font-semibold leading-snug tracking-[-0.01em]" style={{ color: e.color }}>{e.name}</h3>
                 </div>
-                <p className="mt-3 text-base leading-relaxed text-[var(--color-text-secondary)]">{e.desc}</p>
+                <p className="mt-3 text-base font-normal leading-[1.65] text-[var(--color-text-secondary)]">{e.desc}</p>
                 <ul className="mt-3 space-y-1.5">
-                  {e.points.map((p) => <li key={p} className="flex gap-2 text-sm font-bold text-[var(--color-text-primary)]"><span style={{ color: e.color }}>▸</span>{p}</li>)}
+                  {e.points.map((p) => <li key={p} className="flex gap-2 text-sm font-medium leading-[1.6] text-[var(--color-text-primary)]"><span style={{ color: e.color }}>▸</span>{p}</li>)}
                 </ul>
               </article>
             </Reveal>
@@ -147,9 +148,9 @@ export default function AboutPage() {
       </section>
 
       {/* 4 LIVE VISUALS */}
-      <section className="pt-12">
-        <SectionTitle sub="Real loops I commission — touch every visual. It moves because the plant moves.">My world, <span className="gradient-text">alive</span></SectionTitle>
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      <section className="pt-10">
+        <SectionTitle eyebrow="Live visuals" sub="Real loops I commission — touch every visual. It moves because the plant moves.">My world, <span className="gradient-text">alive</span></SectionTitle>
+        <div className="mt-5 grid gap-4 lg:grid-cols-2">
           <Reveal><ClosedLoopVisual /></Reveal>
           <Reveal delay={80}><ControlValveVisual /></Reveal>
           <Reveal><CompressorVisual /></Reveal>
@@ -158,19 +159,19 @@ export default function AboutPage() {
       </section>
 
       {/* 5 JOURNEY */}
-      <section className="pt-12">
-        <SectionTitle sub="15 years, 8+ mega-projects, 4 countries — role by role, with the proof.">Career <span className="gradient-text">journey</span></SectionTitle>
+      <section className="pt-10">
+        <SectionTitle eyebrow="Experience" sub="15 years, 8+ mega-projects, 4 countries — role by role, with the proof.">Career <span className="gradient-text">journey</span></SectionTitle>
         <div className="relative mt-6 space-y-4 border-l-2 border-[var(--color-border)] pl-5 sm:pl-7">
           {JOURNEY.map((j, i) => (
             <Reveal key={j.when + j.role} delay={i * 40}>
-              <article className="relative rounded-3xl border bg-[var(--color-bg-card)] p-5" style={{ borderColor: j.color }}>
+              <article className="relative rounded-[20px] border bg-[var(--color-bg-card)] p-5" style={{ borderColor: `${j.color}59` }}>
                 <span className="absolute -left-[27px] top-6 h-3.5 w-3.5 rounded-full sm:-left-[35px]" style={{ background: j.color, boxShadow: `0 0 12px ${j.color}` }} />
-                <p className="text-sm font-black uppercase tracking-wide" style={{ color: j.color }}>{j.when}</p>
-                <h3 className="mt-1 text-lg font-black leading-snug text-[var(--color-text-primary)]">{j.role}</h3>
-                <p className="mt-0.5 text-base font-bold text-[var(--color-text-secondary)]">{j.where}</p>
-                <p className="mt-2 inline-block rounded-full px-3 py-1.5 text-xs font-black uppercase tracking-wide text-black" style={{ background: j.color }}>{j.tag}</p>
+                <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: j.color }}>{j.when}</p>
+                <h3 className="mt-1 text-lg font-semibold leading-snug tracking-[-0.01em] text-[var(--color-text-primary)]">{j.role}</h3>
+                <p className="mt-1 text-base font-medium leading-[1.6] text-[var(--color-text-secondary)]">{j.where}</p>
+                <p className="mt-2 inline-block rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-black" style={{ background: j.color }}>{j.tag}</p>
                 <ul className="mt-3 space-y-2">
-                  {j.bullets.map((b) => <li key={b} className="flex gap-2 text-base leading-relaxed text-[var(--color-text-secondary)]"><span className="flex-none font-black" style={{ color: j.color }}>▸</span>{b}</li>)}
+                  {j.bullets.map((b) => <li key={b} className="flex gap-2 text-base font-normal leading-[1.65] text-[var(--color-text-secondary)]"><span className="flex-none font-semibold" style={{ color: j.color }}>▸</span>{b}</li>)}
                 </ul>
               </article>
             </Reveal>
@@ -179,15 +180,15 @@ export default function AboutPage() {
       </section>
 
       {/* 6 SYSTEMS */}
-      <section className="pt-12">
-        <SectionTitle sub="Platforms, tools and field instruments — hands-on, not just names on a CV.">Systems &amp; <span className="gradient-text">platforms</span></SectionTitle>
+      <section className="pt-10">
+        <SectionTitle eyebrow="Platforms" sub="Platforms, tools and field instruments — hands-on, not just names on a CV.">Systems &amp; <span className="gradient-text">platforms</span></SectionTitle>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {SYSTEMS.map((g, i) => (
-            <Reveal key={g.group} delay={(i % 2) * 70}>
-              <div className="h-full rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5">
-                <h3 className="text-base font-black uppercase tracking-wide" style={{ color: g.color }}>{g.group}</h3>
+            <Reveal key={g.group} delay={(i % 2) * 70} className="h-full">
+              <div className="flex h-full flex-col rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5">
+                <h3 className="text-base font-semibold uppercase tracking-wide" style={{ color: g.color }}>{g.group}</h3>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {g.items.map((s) => <span key={s} className="rounded-full border px-3.5 py-2 text-sm font-bold text-[var(--color-text-primary)]" style={{ borderColor: g.color, background: `${g.color}14` }}>{s}</span>)}
+                  {g.items.map((s) => <span key={s} className="inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-medium text-[var(--color-text-primary)]" style={{ borderColor: `${g.color}59`, background: `${g.color}14` }}>{s}</span>)}
                 </div>
               </div>
             </Reveal>
@@ -196,15 +197,15 @@ export default function AboutPage() {
       </section>
 
       {/* 7 PROJECTS */}
-      <section className="pt-12">
-        <SectionTitle sub="Built from field problems I lived — for technicians, engineers and commissioning teams.">Built by <span className="gradient-text">me</span></SectionTitle>
+      <section className="pt-10">
+        <SectionTitle eyebrow="Projects" sub="Built from field problems I lived — for technicians, engineers and commissioning teams.">Built by <span className="gradient-text">me</span></SectionTitle>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {PROJECTS.map((p, i) => (
-            <Reveal key={p.name} delay={(i % 2) * 70}>
-              <a href={p.href} target={p.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="block h-full rounded-3xl border bg-[var(--color-bg-card)] p-5 active:scale-[.98]" style={{ borderColor: p.color }}>
-                <h3 className="text-xl font-black" style={{ color: p.color }}>{p.name}</h3>
-                <p className="mt-2 text-base leading-relaxed text-[var(--color-text-secondary)]">{p.desc}</p>
-                <p className="mt-4 flex min-h-[44px] items-center text-base font-black text-[var(--color-text-primary)]">{p.cta}</p>
+            <Reveal key={p.name} delay={(i % 2) * 70} className="h-full">
+              <a href={p.href} target={p.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="block flex h-full flex-col rounded-[20px] border bg-[var(--color-bg-card)] p-5 active:scale-[.98]" style={{ borderColor: `${p.color}59` }}>
+                <h3 className="text-xl font-semibold tracking-[-0.01em]" style={{ color: p.color }}>{p.name}</h3>
+                <p className="mt-2 max-w-2xl text-base font-normal leading-[1.65] text-[var(--color-text-secondary)]">{p.desc}</p>
+                <p className="mt-auto flex min-h-[44px] items-center pt-4 text-base font-semibold text-[var(--color-text-primary)]">{p.cta}</p>
               </a>
             </Reveal>
           ))}
@@ -212,40 +213,40 @@ export default function AboutPage() {
       </section>
 
       {/* 8 EDUCATION */}
-      <section className="pt-12">
-        <SectionTitle>Education</SectionTitle>
+      <section className="pt-10">
+        <SectionTitle eyebrow="Education">Education</SectionTitle>
         <Reveal>
-          <div className="mt-5 flex items-center gap-4 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 sm:p-6">
-            <span className="flex h-16 w-16 flex-none items-center justify-center rounded-3xl bg-[#ffb020]/15 text-4xl" aria-hidden="true">🎓</span>
+          <div className="mt-5 flex items-center gap-4 rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5">
+            <span className="flex h-16 w-16 flex-none items-center justify-center rounded-[20px] bg-[#ffb020]/15 text-4xl" aria-hidden="true">🎓</span>
             <div>
-              <h3 className="text-lg font-black leading-snug text-[var(--color-text-primary)]">B.Tech — Electronics &amp; Communication Engineering</h3>
+              <h3 className="text-lg font-semibold leading-snug tracking-[-0.01em] text-[var(--color-text-primary)]">B.Tech — Electronics &amp; Communication Engineering</h3>
               <p className="mt-1 text-base text-[var(--color-text-secondary)]">Uttar Pradesh Technical University (UPTU), India · 2012</p>
-              <p className="mt-1 text-sm font-bold text-[var(--color-text-secondary)]">Languages: English (fluent) · Hindi (native)</p>
+              <p className="mt-1 text-sm font-medium text-[var(--color-text-secondary)]">Languages: English (fluent) · Hindi (native)</p>
             </div>
           </div>
         </Reveal>
       </section>
 
       {/* 9 FAQ + CTA */}
-      <section className="pt-12">
-        <SectionTitle>Recruiter <span className="gradient-text">questions</span></SectionTitle>
+      <section className="pt-10">
+        <SectionTitle eyebrow="FAQ">Recruiter <span className="gradient-text">questions</span></SectionTitle>
         <div className="mt-5 space-y-3">
           {FAQ.map((f) => (
             <Reveal key={f.q}>
-              <details className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5">
-                <summary className="flex min-h-[44px] cursor-pointer items-center text-base font-black text-[var(--color-text-primary)]">{f.q}</summary>
-                <p className="mt-2 text-base leading-relaxed text-[var(--color-text-secondary)]">{f.a}</p>
+              <details className="rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5">
+                <summary className="flex min-h-[44px] cursor-pointer items-center text-base font-semibold text-[var(--color-text-primary)]">{f.q}</summary>
+                <p className="mt-2 max-w-2xl text-base font-normal leading-[1.65] text-[var(--color-text-secondary)]">{f.a}</p>
               </details>
             </Reveal>
           ))}
         </div>
         <Reveal>
-          <div className="hero-shine mt-8 rounded-3xl p-6 sm:p-8" style={{ background: "linear-gradient(135deg,#06384d,#123a7a 55%,#3d1454)" }}>
-            <h2 className="text-2xl font-black text-white sm:text-3xl" style={{ fontFamily: "var(--font-display)" }}>Need a loop, a system, a startup — done right first time?</h2>
-            <p className="mt-2 max-w-2xl text-base leading-relaxed text-[#d7e6fa]">67,000+ loops · 99.2% first-pass at NEOM · 85+ team led · open to Saudi Arabia, UAE, Qatar, Oman and Kuwait. Let us talk on LinkedIn.</p>
+          <div className="hero-shine mt-6 rounded-[20px] p-5 sm:p-6" style={{ background: "linear-gradient(135deg,#06384d,#123a7a 55%,#3d1454)" }}>
+            <h2 className="text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl" style={{ fontFamily: "var(--font-display)" }}>Need a loop, a system, a startup — done right first time?</h2>
+            <p className="mt-2 max-w-2xl text-base font-normal leading-[1.65] text-[#e2edfb]">67,000+ loops · 99.2% first-pass at NEOM · 85+ team led · open to Saudi Arabia, UAE, Qatar, Oman and Kuwait. Let us talk on LinkedIn.</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noreferrer" className="inline-flex min-h-[52px] items-center rounded-2xl bg-[#00e676] px-7 text-base font-black text-black active:scale-95">Message Satish on LinkedIn →</a>
-              <Link href="/tools" className="inline-flex min-h-[52px] items-center rounded-2xl border-2 border-white/40 px-7 text-base font-black text-white active:scale-95">Try my field tools</Link>
+              <a href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noreferrer" className="inline-flex min-h-[52px] items-center rounded-2xl bg-[#00e676] px-6 text-base font-semibold text-black active:scale-95">Message Satish on LinkedIn →</a>
+              <Link href="/tools" className="inline-flex min-h-[52px] items-center rounded-2xl border border-white/40 px-6 text-base font-semibold text-white active:scale-95">Try my field tools</Link>
             </div>
           </div>
         </Reveal>
