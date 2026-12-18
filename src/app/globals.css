@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg-primary: #0a0e17;
-  --color-bg-panel: #131d2e;
-  --color-bg-card: #1a2744;
-  --color-bg-raise: #1f2f4a;
+  --color-bg-primary: #060b16;
+  --color-bg-panel: #0a1426;
+  --color-bg-card: #12203c;
+  --color-bg-raise: #182c50;
   --color-accent-blue: #00b4ff;
-  --color-accent-cyan: #00f0ff;
+  --color-accent-cyan: #00e5ff;
   --color-accent-orange: #ff6b35;
   --color-accent-green: #00e676;
   --color-accent-red: #ff3d5c;
   --color-accent-gold: #d4af37;
-  --color-text-primary: #e8edf5;
-  --color-text-secondary: #8a9bb5;
-  --color-text-muted: #5a6a85;
-  --color-border: #1e2d47;
-  --color-border-light: #2a3d5c;
+  --color-text-primary: #f2f7ff;
+  --color-text-secondary: #b9cbe4;
+  --color-text-muted: #9db2d0;
+  --color-border: #2e4c7e;
+  --color-border-light: #3d639c;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
-body{background:var(--color-bg-primary);color:var(--color-text-primary);font-family:var(--font-sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-size:16px;line-height:1.6;background:var(--color-bg-primary);color:var(--color-text-primary);font-family:var(--font-sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--color-bg-primary)}
 ::-webkit-scrollbar-thumb{background:var(--color-accent-blue);border-radius:2px}
@@ -63,4 +63,12 @@ body{background:var(--color-bg-primary);color:var(--color-text-primary);font-fam
 .page-enter{animation:fadeUp 0.5s ease-out}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:768px){.hub-grid{grid-template-columns:1fr}}
-@media print{body{background:#fff!important;color:#000!important}}
+@media print{body{font-size:16px;line-height:1.6;background:#fff!important;color:#000!important}}
+
+/* Batch 1: focus, motion, touch */
+:focus-visible{outline:3px solid var(--color-accent-cyan);outline-offset:2px;border-radius:6px}
+a,button{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .page-enter{animation:none}
+}

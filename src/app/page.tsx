@@ -1,100 +1,225 @@
-import HeroSection from "@/components/HeroSection";
 import Link from "next/link";
+import { blogPosts } from "@/data/blog";
 
-const features = [
-  { icon: "📚", title: "Knowledge Base", desc: "20 comprehensive engineering hubs covering Instrumentation, PLC, SCADA, DCS, Process Control & more.", href: "/knowledge" },
-  { icon: "🛠️", title: "Tools Suite", desc: "Interactive calculators for PID tuning, DP flow, cable sizing, unit conversion & engineering design.", href: "/tools" },
-  { icon: "❓", title: "Q&A Library", desc: "Searchable archive of real-world instrumentation & automation questions with expert answers.", href: "/qa" },
-  { icon: "📝", title: "Blog & Insights", desc: "Case studies, deep dives into Green Hydrogen, industry trends & career guidance.", href: "/blog" },
-  { icon: "📥", title: "Downloads", desc: "PLC programs, SCADA projects, Excel sheets, checklists, inspection forms & CAD drawings.", href: "/downloads" },
-  { icon: "🧮", title: "Calculators", desc: "Pressure, temperature, flow converters, motor current, cable sizing, valve Cv & more.", href: "/tools" },
+const quickTools = [
+  { icon: "〰️", title: "4–20 mA Signal", desc: "Percent ↔ milliamp, live", href: "/tools#ma" },
+  { icon: "🎯", title: "Calibration Points", desc: "5-point test values in seconds", href: "/tools#pcal" },
+  { icon: "🌊", title: "DP Flow", desc: "Why 25% DP means 50% flow", href: "/tools#dp" },
+  { icon: "🌡️", title: "RTD Pt100", desc: "Resistance ↔ temperature", href: "/tools#rtd" },
+];
+
+const paths = [
+  {
+    level: "🟢 Beginner",
+    title: "Start with the loop",
+    desc: "What a 4–20 mA signal is and how it reaches the DCS.",
+    href: "/knowledge/instrumentation/4-20ma-signal",
+  },
+  {
+    level: "🟡 Technician",
+    title: "Calibrate with confidence",
+    desc: "5-point calibration, error and tolerance, field steps.",
+    href: "/blog/5-point-transmitter-calibration",
+  },
+  {
+    level: "🔴 Expert",
+    title: "Safety logic that proves itself",
+    desc: "2oo3 voting and cause-and-effect testing, honestly.",
+    href: "/blog/voting-and-cause-effect",
+  },
+];
+
+const stats = [
+  { value: "26", label: "Free tools" },
+  { value: "21", label: "Articles" },
+  { value: "1", label: "Live hub" },
+  { value: "15+", label: "Years field" },
 ];
 
 export default function HomePage() {
+  const latest = blogPosts.slice(0, 3);
   return (
-    <div className="page-enter">
-      <HeroSection />
-
-      {/* Feature Cards */}
-      <section className="py-24 px-4 border-t border-[var(--color-border)]">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--color-border)] mb-4">
-              <span className="text-[10px] font-semibold uppercase tracking-[.12em] text-[var(--color-accent-blue)]" style={{fontFamily: "var(--font-mono)"}}>Platform Features</span>
-            </div>
-            <h2 className="text-4xl sm:text-5xl font-black text-[var(--color-text-primary)] mb-4" style={{fontFamily: "var(--font-display)"}}>
-              Everything You Need
-            </h2>
-            <p className="text-[var(--color-text-secondary)] max-w-xl mx-auto">
-              A complete engineering knowledge ecosystem — from foundational theory to advanced troubleshooting.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((f, i) => (
-              <Link key={i} href={f.href} className="glass-card rounded-xl p-8">
-                <div className="text-3xl mb-4">{f.icon}</div>
-                <h3 className="text-lg font-bold text-[var(--color-text-primary)] mb-2" style={{fontFamily: "var(--font-display)"}}>{f.title}</h3>
-                <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{f.desc}</p>
-                <div className="mt-4 text-xs font-semibold uppercase tracking-[.1em] text-[var(--color-accent-blue)]" style={{fontFamily: "var(--font-mono)"}}>Explore &rarr;</div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Hubs Preview */}
-      <section className="py-24 px-4 border-t border-[var(--color-border)]" style={{background: "var(--color-bg-panel)"}}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl sm:text-5xl font-black text-[var(--color-text-primary)] mb-4" style={{fontFamily: "var(--font-display)"}}>
-              20 Engineering <span className="gradient-blue">Knowledge Hubs</span>
-            </h2>
-            <p className="text-[var(--color-text-secondary)] max-w-xl mx-auto">
-              Every hub is a comprehensive pillar page with supporting articles, calculators, MCQs, downloads &amp; interview questions.
-            </p>
-          </div>
-
-          <div className="hub-grid">
-            {[
-              ["📡", "Instrumentation", "Pressure, Temp, Flow, Level, Valves, Calibration"],
-              ["🧩", "PLC", "Ladder Logic, Structured Text, Timers, Counters, PID"],
-              ["🖥️", "SCADA", "HMI, Alarm Management, Historian, Tag Management"],
-              ["⚙️", "DCS", "Controllers, Graphics, Batch, Redundancy, Commissioning"],
-              ["🎛️", "Process Control", "PID Tuning, Cascade, Feedforward, Loop Tuning"],
-              ["⚡", "Electrical", "Motors, Transformers, Switchgear, VFD, Cable Sizing"],
-              ["🌐", "Industrial Comms", "Modbus, Profibus, EtherNet/IP, OPC UA, MQTT"],
-              ["🤖", "Industrial Automation", "IIoT, Edge Computing, Digital Twin, Smart Factory"],
-              ["🛡️", "Functional Safety", "SIL, SIS, ESD, HAZOP, LOPA, ATEX"],
-              ["🔧", "Mechanical Equipment", "Pumps, Compressors, Boilers, Turbines, Valves"],
-              ["📐", "Engineering Drawings", "P&ID, Loop Diagrams, Hook-ups, Cause & Effect"],
-              ["💻", "Industrial Software", "TIA Portal, Studio 5000, WinCC, Ignition"],
-            ].map((h, i) => (
-              <Link key={i} href={`/knowledge/${h[0].toLowerCase().replace(/[^a-z]/g,"")}`} className="hub-card">
-                <div className="hub-icon">{h[0]}</div>
-                <div className="hub-name">{h[1]}</div>
-                <div className="hub-count">{h[2].split(", ").length}+ sub-topics</div>
-                <div className="hub-desc">{h[2]}</div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-24 px-4 text-center border-t border-[var(--color-border)]">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-black text-[var(--color-text-primary)] mb-6" style={{fontFamily: "var(--font-display)"}}>
-            Ready to Master <span className="gradient-text">Instrumentation</span>?
-          </h2>
-          <p className="text-[var(--color-text-secondary)] max-w-xl mx-auto mb-8">
-            Join thousands of engineers worldwide who trust this platform for their daily technical reference.
+    <div className="page-enter mx-auto max-w-6xl px-4 pb-16">
+      {/* Hero — answer first */}
+      <section className="relative overflow-hidden py-12 sm:py-16">
+        <div className="orb orb-blue" style={{ top: "-10%", left: "-12%" }} />
+        <div className="orb orb-orange" style={{ top: "30%", right: "-8%" }} />
+        <div className="relative">
+          <p className="text-[11px] font-black uppercase tracking-[.16em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
+            Tools · Learn · Portfolio
           </p>
-          <Link href="/knowledge" className="inline-flex items-center gap-2 px-8 py-4 rounded-lg text-sm font-bold uppercase tracking-[.08em] text-black" style={{background: "var(--color-accent-blue)", fontFamily: "var(--font-mono)", boxShadow: "0 0 30px rgba(0,180,255,0.3)"}}>
-            Start Learning &rarr;
+          <h1
+            className="mt-3 max-w-3xl text-[clamp(34px,9vw,56px)] font-black leading-[1.03] text-[var(--color-text-primary)]"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Field knowledge, <span className="gradient-text">beautifully simple.</span>
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-text-secondary)] sm:text-lg">
+            Instrumentation Smart Hub gives instrument engineers and technicians 26 free field tools,
+            21 clear articles and live simulators — built by Satish Kumar Jaiswal from 15+ years of
+            commissioning, startup and maintenance on mega-projects.
+          </p>
+          <Link
+            href="/search"
+            className="mt-6 flex min-h-[56px] max-w-xl items-center rounded-2xl border border-[var(--color-border-light)] bg-[var(--color-bg-card)] px-5 text-base text-[var(--color-text-muted)]"
+            aria-label="Search tools and articles"
+          >
+            ⌕&nbsp; Search tool, topic, fault…
+          </Link>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {[
+              { label: "⚡ Field tools", href: "/tools" },
+              { label: "📚 Beginner path", href: "/knowledge/instrumentation/4-20ma-signal" },
+              { label: "🛡️ Safety", href: "/blog/voting-and-cause-effect" },
+              { label: "👤 About Satish", href: "/about" },
+            ].map((c) => (
+              <Link
+                key={c.href + c.label}
+                href={c.href}
+                className="flex min-h-[44px] items-center rounded-full border border-[var(--color-border-light)] px-4 text-sm font-bold text-[var(--color-text-primary)] active:scale-95"
+              >
+                {c.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quick tools */}
+      <section aria-labelledby="quick-tools">
+        <div className="flex items-end justify-between gap-4">
+          <h2 id="quick-tools" className="text-2xl font-black text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+            ⚡ Quick field tools
+          </h2>
+          <Link href="/tools" className="flex min-h-[44px] flex-none items-center text-sm font-black text-[var(--color-accent-cyan)]">
+            All 26 tools →
           </Link>
         </div>
+        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {quickTools.map((t) => (
+            <Link
+              key={t.href}
+              href={t.href}
+              className="glass-card min-h-[132px] rounded-3xl p-5 active:scale-[.97]"
+              style={{ border: "1px solid var(--color-border)", background: "var(--color-bg-card)" }}
+            >
+              <span aria-hidden="true" className="text-3xl">{t.icon}</span>
+              <span className="mt-3 block font-black text-[var(--color-text-primary)]">{t.title}</span>
+              <span className="mt-1 block text-sm leading-snug text-[var(--color-text-secondary)]">{t.desc}</span>
+            </Link>
+          ))}
+        </div>
       </section>
+
+      {/* Learn paths */}
+      <section aria-labelledby="learn-paths" className="mt-12">
+        <h2 id="learn-paths" className="text-2xl font-black text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+          📚 Learn, step by step
+        </h2>
+        <div className="mt-4 space-y-3">
+          {paths.map((p) => (
+            <Link
+              key={p.href}
+              href={p.href}
+              className="flex min-h-[72px] items-center gap-4 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 active:scale-[.98]"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-black text-[var(--color-accent-cyan)]">{p.level}</span>
+                <span className="mt-1 block font-black text-[var(--color-text-primary)]">{p.title}</span>
+                <span className="mt-0.5 block text-sm text-[var(--color-text-secondary)]">{p.desc}</span>
+              </span>
+              <span aria-hidden="true" className="text-2xl text-[var(--color-accent-cyan)]">›</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Latest articles */}
+      <section aria-labelledby="latest" className="mt-12">
+        <div className="flex items-end justify-between gap-4">
+          <h2 id="latest" className="text-2xl font-black text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+            Latest articles
+          </h2>
+          <Link href="/blog" className="flex min-h-[44px] flex-none items-center text-sm font-black text-[var(--color-accent-cyan)]">
+            All blog →
+          </Link>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {latest.map((p) => (
+            <Link
+              key={p.slug}
+              href={`/blog/${p.slug}`}
+              className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 active:scale-[.98]"
+            >
+              <span className="text-[11px] font-black uppercase tracking-[.12em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
+                {p.category} · {p.date}
+              </span>
+              <span className="mt-2 block font-black leading-snug text-[var(--color-text-primary)]">{p.title}</span>
+              <span className="mt-2 block text-sm leading-relaxed text-[var(--color-text-secondary)]">{p.description}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* About Satish teaser */}
+      <section
+        aria-labelledby="about-satish"
+        className="mt-12 rounded-[26px] border border-[var(--color-border)] p-6 sm:p-8"
+        style={{ background: "linear-gradient(160deg,#172842,#101b30)" }}
+      >
+        <p className="text-[11px] font-black uppercase tracking-[.16em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
+          About the engineer
+        </p>
+        <h2 id="about-satish" className="mt-2 text-3xl font-black text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+          Satish Kumar Jaiswal
+        </h2>
+        <p className="mt-2 font-bold text-[var(--color-accent-cyan)]">
+          ICSS Engineer · Pre-Commissioning · Commissioning &amp; Startup · Maintenance
+        </p>
+        <p className="mt-3 max-w-2xl leading-relaxed text-[var(--color-text-secondary)]">
+          Senior/Lead I&amp;C commissioning and maintenance engineer — NEOM Green Hydrogen, NSRP Refinery
+          and ADNOC facilities. Core I&amp;C first; AI dashboards and field apps second.
+        </p>
+        <div className="mt-5 grid grid-cols-3 gap-3">
+          {[
+            { value: "67k+", label: "Loops" },
+            { value: "99.2%", label: "NEOM first-pass" },
+            { value: "85+", label: "Team coordinated" },
+          ].map((s) => (
+            <div key={s.label} className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-primary)] p-4 text-center">
+              <span className="block text-2xl font-black text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-display)" }}>{s.value}</span>
+              <span className="mt-1 block text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-secondary)]">{s.label}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/about" className="flex min-h-[48px] items-center rounded-2xl bg-[var(--color-accent-blue)] px-6 font-black text-black active:scale-95">
+            See portfolio →
+          </Link>
+          <a
+            href="https://www.linkedin.com/in/jaissatish/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-[48px] items-center rounded-2xl border border-[var(--color-border-light)] px-6 font-black text-[var(--color-text-primary)] active:scale-95"
+          >
+            in LinkedIn ↗
+          </a>
+        </div>
+      </section>
+
+      {/* Honest stats + roadmap */}
+      <section aria-label="Site facts" className="mt-10 grid grid-cols-4 gap-3">
+        {stats.map((s) => (
+          <div key={s.label} className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 text-center">
+            <span className="block text-2xl font-black text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>{s.value}</span>
+            <span className="mt-1 block text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-secondary)]">{s.label}</span>
+          </div>
+        ))}
+      </section>
+      <p className="mt-6 rounded-2xl border border-dashed border-[var(--color-border-light)] px-5 py-4 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+        <strong className="text-[var(--color-text-primary)]">Roadmap:</strong> PLC, SCADA and DCS hubs are in
+        preparation. They will appear here only when real articles are published — no empty promises.
+      </p>
     </div>
   );
 }

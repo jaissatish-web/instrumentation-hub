@@ -8,6 +8,7 @@ export default function HeroSection() {
 
   useEffect(() => {
     if (!containerRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // Animate elements sequentially using IntersectionObserver + CSS animations
     const els = containerRef.current.querySelectorAll(".anim-el");
@@ -47,7 +48,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section ref={containerRef} className="relative flex items-center justify-center overflow-hidden py-16">
       {/* Floating Orbs */}
       <div className="orb orb-blue" style={{top: "10%", left: "-10%", animation: "float 8s ease-in-out infinite"}}></div>
       <div className="orb orb-cyan" style={{bottom: "20%", right: "-5%", animation: "float 10s ease-in-out infinite reverse"}}></div>
@@ -61,26 +62,25 @@ export default function HeroSection() {
         <div className="anim-el inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--color-accent-blue)]/20 bg-[var(--color-accent-blue)]/5 mb-8">
           <span className="pulse-dot"></span>
           <span className="text-[10px] font-semibold uppercase tracking-[.12em] text-[var(--color-accent-blue)]" style={{fontFamily: "var(--font-mono)"}}>
-            Free Engineering Knowledge Base
+            Tools · Learn · Portfolio
           </span>
         </div>
 
         {/* Heading */}
         <h1 className="anim-el text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[0.9] mb-6" style={{fontFamily: "var(--font-display)", letterSpacing: "-0.03em"}}>
-          Master<br />
-          <span className="gradient-text">Instrumentation</span><br />
-          &amp; Automation
+          Field knowledge,<br />
+          <span className="gradient-text">beautifully simple.</span>
         </h1>
 
         {/* Subtitle */}
         <p className="anim-el text-lg sm:text-xl text-[var(--color-text-secondary)] max-w-2xl mx-auto mb-10 leading-relaxed">
-          The world&rsquo;s most comprehensive free platform covering Instrumentation, PLC, SCADA, DCS, Process Control, Industrial Networks, Functional Safety &amp; Electrical Engineering.
+          26 free field tools, 21 clear articles and live instrument simulators — built by a working I&amp;C engineer with 15+ years on mega-projects.
         </p>
 
         {/* CTAs */}
         <div className="anim-el flex flex-wrap justify-center gap-4 mb-16">
           <Link href="/knowledge" className="px-8 py-4 rounded-lg text-sm font-bold uppercase tracking-[.08em] text-black" style={{background: "var(--color-accent-blue)", fontFamily: "var(--font-mono)", boxShadow: "0 0 30px rgba(0,180,255,0.3)"}}>
-            Explore the Engineering Hub
+            Explore tools & learning
           </Link>
           <Link href="/about" className="px-8 py-4 rounded-lg text-sm font-bold uppercase tracking-[.08em] text-[var(--color-text-secondary)] border border-[var(--color-border)]" style={{fontFamily: "var(--font-mono)"}}>
             About the Engineer
@@ -90,10 +90,10 @@ export default function HeroSection() {
         {/* Live Dashboard */}
         <div className="anim-el grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
           {[
-            { val: "20", label: "Knowledge Hubs", sub: "Comprehensive coverage" },
-            { val: "500+", label: "Articles & Guides", sub: "Deep technical content" },
-            { val: "18", label: "Engineering Tools", sub: "Interactive calculators" },
-            { val: "15+", label: "Years Experience", sub: "Zero safety incidents" },
+            { val: "1", label: "Live Hub", sub: "Instrumentation" },
+            { val: "21", label: "Articles", sub: "Blog + knowledge" },
+            { val: "26", label: "Engineering Tools", sub: "Interactive calculators" },
+            { val: "15+", label: "Years Experience", sub: "GCC & Asia" },
           ].map((s, i) => (
             <div key={i} className="glass-card rounded-xl p-5 text-center">
               <div className="text-2xl sm:text-3xl font-black text-[var(--color-accent-blue)]" style={{fontFamily: "var(--font-display)"}}>{s.val}</div>
@@ -106,9 +106,9 @@ export default function HeroSection() {
         {/* SVG Gauges Row */}
         <div className="anim-el flex justify-center gap-8 sm:gap-16 mt-12">
           {[
-            { pct: 92, label: "Coverage", val: "92%", color: "#00b4ff" },
-            { pct: 99, label: "Accuracy", val: "99.2%", color: "#00f0ff" },
-            { pct: 100, label: "Safety", val: "Zero LTI", color: "#00e676" },
+            { pct: 65, label: "Tools", val: "26", color: "#00b4ff" },
+            { pct: 99, label: "NEOM first-pass", val: "99.2%", color: "#00f0ff" },
+            { pct: 85, label: "Team coordinated", val: "85+", color: "#00e676" },
           ].map((g, i) => (
             <div key={i} className="flex flex-col items-center gap-2">
               <svg viewBox="0 0 120 120" className="gauge-svg w-[100px] sm:w-[120px]" data-pct={g.pct}>
