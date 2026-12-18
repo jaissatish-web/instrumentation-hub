@@ -1,241 +1,255 @@
-"use client";
-
-import React, { useState } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ClosedLoopVisual, CompressorVisual, ControlValveVisual, Counter, PidVisual, Reveal, RotatingTitles } from "@/components/visuals/LiveVisuals";
 
-export default function AboutPage() {
+export const metadata: Metadata = {
+  title: "Satish Kumar Jaiswal — Senior / Lead I&C Commissioning & Maintenance Engineer | NEOM, ICSS",
+  description: "Full portfolio: Senior / Lead I&C Commissioning & Maintenance Engineer, 15+ years GCC & Asia. NEOM Green Hydrogen 50,000+ loops at 99.2% first-pass, 85+ team. ICSS DCS/SIS/ESD/F&G, FAT/SAT, AI-enabled dashboards.",
+};
+
+const TITLES = ["ICSS Engineer", "Instrument Expert", "Pre-Commissioning Expert", "Commissioning & Startup Expert", "Maintenance & Reliability", "Functional Testing / FAT-SAT", "AI-Enabled I&C Engineer"];
+const OPEN_TO = ["Saudi Arabia", "UAE", "Qatar", "Oman", "Kuwait"];
+const EXPERTISE = [
+  { icon: "🧪", name: "Pre-Commissioning", color: "#00e676", desc: "Dry/wet functional testing, field-to-DCS verification, continuity & IR testing, HART/Fieldbus communication checks, mechanical-completion and ITR readiness.", points: ["50,000+ NEOM loops, 99.2% first-pass", "ITR / punch / handover control"] },
+  { icon: "🚀", name: "Commissioning & Startup", color: "#ffb020", desc: "System commissioning, equipment startup, operational readiness, production stabilisation and smooth transition to Operations.", points: ["Refinery first startup at NSRP", "Conveyor startup at Al Taweelah"] },
+  { icon: "🛠️", name: "Maintenance & Reliability", color: "#c86bff", desc: "Preventive, predictive & corrective maintenance, breakdown troubleshooting, RCA, trip investigation, first-up alarm & SOE analysis, bad-actor rectification.", points: ["Assistant Superintendent, NSRP utilities", "30+ engineers & technicians led"] },
+  { icon: "🛡️", name: "ICSS — DCS / SIS / ESD / F&G", color: "#00e5ff", desc: "ICSS integration, control narrative & philosophy review, Cause & Effect and interlock verification, fail-safe logic, third-party package interface validation.", points: ["Electrolyser & vendor packages at NEOM", "BMS sequence verification"] },
+  { icon: "✅", name: "FAT / SAT & Functional Testing", color: "#ff3d7e", desc: "Factory and site acceptance testing with OEM vendors, logic and interlock testing, safety-critical device functional verification, witness and sign-off.", points: ["FAT/SAT across ADNOC & NSRP projects", "SILbus integration testing"] },
+  { icon: "〰️", name: "Loop Testing & Calibration", color: "#ff6b35", desc: "Smart transmitters, control & solenoid valves, positioners, PSVs, analysers and vibration systems — calibrated, loop-checked and proven end to end.", points: ["67,000+ cumulative loop checks", "HART / Fieldbus smart instruments"] },
+  { icon: "⚙️", name: "Packages — STG / GTG / Compressors", color: "#00b4ff", desc: "Turbine, boiler and rotating-equipment instrumentation: protection, trip logic, vibration monitoring and package control integration.", points: ["5×35 MW STG · 2×65 MW GTG, GE Mark VI", "4 boilers + BFW pumps, utilities"] },
+  { icon: "🤖", name: "AI Dashboards & Automation", color: "#7c5cff", desc: "Agentic AI / LLM workflows, Excel & HTML dashboards for loop progress, ITR/punch tracking and reporting — plus field apps technicians actually use.", points: ["SATISH-TALK live app", "Instrumentation Smart Hub"] },
+];
+const JOURNEY = [
+  { when: "May 2024 — Present", role: "Instrument Pre-Commissioning Engineer", where: "CCC — Air Products · NEOM Green Hydrogen Complex, Duba, Tabuk, Saudi Arabia", tag: "World's largest green hydrogen facility", color: "#00e676", bullets: ["Managed 50,000+ instrumentation loop checks at 99.2% first-pass accuracy, ahead of startup schedule", "Coordinated pre-commissioning, calibration, functional testing and ICSS/DCS/SIS integration across major process facilities", "SIS/ESD, F&G, electrolyser licensor and third-party vendor package integration — logic, interlock and interface validation", "Supervised 85+ supervisors & technicians; ITR, punch-list, mechanical completion and progressive handover", "AI workflow automation for ITR/punch tracking and commissioning progress reporting"] },
+  { when: "Dec 2018 — Feb 2024", role: "I&C Engineer → Senior Engineer → Assistant Superintendent (Utility Maintenance)", where: "PEC Ltd · NSRP Refinery (200,000 BPD), Nghi Son, Vietnam", tag: "Asia's largest single-train refinery", color: "#00e5ff", bullets: ["Progressed through three levels over 5+ years — commissioning, startup, then utility maintenance leadership", "Utilities scope: 5×35 MW STGs, 2×65 MW GTGs with GE Mark VI, 4 boilers, BFW pumps and auxiliaries", "Trip investigation via alarm history, SOE and first-up alarm analysis; RCA and bad-actor rectification", "CDU, Polypropylene, Aromatics and Utilities — smart transmitters, valves, analysers, vibration systems", "Led 30+ instrumentation engineers & technicians; maintenance planning and reliability KPIs"] },
+  { when: "Jun — Nov 2018", role: "I&C Pre-Commissioning Engineer", where: "Bechtel · Al Taweelah Alumina Refinery, Abu Dhabi, UAE", tag: "ADNOC standards", color: "#ffb020", bullets: ["Loop testing, calibration, signal verification and functional logic testing across DCS, SIS and automation systems", "Dry/wet commissioning, SILbus integration, interlock and Cause & Effect testing for safety-critical systems", "FAT/SAT coordination with international vendors; ITR/ICAPS documentation and system handover", "Conveyor system commissioning & startup — recognised by vendor and client for technical contribution"] },
+  { when: "Jul 2016 — Jun 2018", role: "I&C Commissioning & Maintenance Engineer", where: "JGCS (JV) / SK E&C · NSRP Refinery, Vietnam", tag: "Plant commissioning & first startup", color: "#ff6b35", bullets: ["Pre-commissioning, commissioning and startup across CDU, PPU, Aromatics, Utilities, Ammonia & Hydrogen units", "Honeywell DCS, SIS/ESD, PLC and third-party package integration — signal, communication and logic validation", "BMS sequence verification, ESD logic validation and fail-safe testing for pumps, compressors and boilers", "Daily commissioning planning, manpower allocation and technical meetings with Operations, Maintenance and OEMs", "FAT/SAT, punch-list clearance, system readiness and final handover to Operations"] },
+  { when: "Aug 2014 — Jun 2016", role: "Instrument Commissioning Engineer", where: "Hyundai Engineering · TAKREER Base Oil Unit, ADNOC, Abu Dhabi, UAE", tag: "Direct ADNOC project delivery", color: "#c86bff", bullets: ["Pre-commissioning, loop checks, dry/wet and functional testing of DCS, ESD (FSC), BMS and SCADA to ADNOC standards", "Fail-safe logic verification, Cause & Effect matrix and control philosophy implementation for safety interlocks", "Testing & calibration of positioners, PSVs, solenoid valves, analysers and smart transmitters; FAT/SAT witnessing", "Vendor coordination and documentation review against ADNOC engineering standards"] },
+  { when: "Aug 2011 — Jul 2014", role: "Instrumentation Engineer → Instrument & Control Engineer", where: "UB Engineering & Sulzer Ltd · India", tag: "Foundation years", color: "#00b4ff", bullets: ["Instrument installation, verification, calibration and loop checking on industrial and manufacturing projects", "DCS/SCADA checkout, functional testing and safety-system (ESD/F&G) field commissioning", "PLC programming support, system integration, technical documentation and sign-off records", "Built the commissioning methodology later scaled to 67,000+ loops on mega-projects"] },
+];
+const SYSTEMS = [
+  { group: "Control & Safety Systems", color: "#00e5ff", items: ["Honeywell TPS / Experion", "Yokogawa CENTUM VP", "Foxboro Evo", "Triconex TS3000 SIS", "FSC ESD", "Allen-Bradley PLC", "Siemens PLC", "GE Mark VI Turbine Control", "F&G Systems", "BMS"] },
+  { group: "Engineering & Completion Tools", color: "#ffb020", items: ["SPI / INtools", "ICAPS", "Emerson AMS", "GoCompletions", "EDIS", "MS Office Suite"] },
+  { group: "Field Instruments", color: "#00e676", items: ["HART Smart Transmitters", "Fieldbus Instruments", "Control Valves & Positioners", "Solenoid Valves", "Pressure Relief Valves", "Process Analysers", "Vibration Monitoring (MMS)", "Flow · Pressure · Level · Temperature"] },
+  { group: "Documents I Work From", color: "#c86bff", items: ["P&IDs", "Loop Diagrams", "Hook-Up Drawings", "Instrument Index & I/O Lists", "Data Sheets", "Cause & Effect Matrices", "Control Narratives & Philosophy"] },
+];
+const PROJECTS = [
+  { name: "SATISH-TALK", desc: "Live field-communication app built for loop-test teams — clear talk between field technician and control room during loop checking.", href: "https://satishtalk.vercel.app/", cta: "Open live app →", color: "#00e676" },
+  { name: "Instrumentation Smart Hub", desc: "This site — 26 free field tools, clear category-wise articles and live instrument simulators for engineers and technicians, mobile-first.", href: "/tools", cta: "Explore the tools →", color: "#00e5ff" },
+  { name: "AI Commissioning Dashboards", desc: "Agentic AI / LLM workflows with Excel & HTML dashboards for loop progress, ITR/punch tracking, reporting and handover control. No confidential client data.", href: "https://www.linkedin.com/in/jaissatish/", cta: "See on LinkedIn →", color: "#c86bff" },
+  { name: "Tools & Knowledge Library", desc: "Practical calculators and beginner-to-expert instrumentation articles — 4–20 mA, calibration, DP flow, PID, safety logic and more.", href: "/knowledge", cta: "Start learning →", color: "#ffb020" },
+];
+const FAQ = [
+  { q: "What roles is Satish open to?", a: "Senior / Lead I&C Commissioning & Maintenance roles with PMC/EPC contractors and owners in Saudi Arabia, UAE, Qatar, Oman and Kuwait — refinery, oil & gas, power and green hydrogen." },
+  { q: "What is his strongest proof?", a: "67,000+ cumulative loop checks across 8+ mega-projects in 4 countries; at NEOM Green Hydrogen, 50,000+ loops at 99.2% first-pass accuracy while coordinating 85+ supervisors and technicians." },
+  { q: "Which systems has he worked on?", a: "Honeywell TPS/Experion, Yokogawa CENTUM VP, Foxboro Evo, Triconex, FSC, Allen-Bradley, Siemens and GE Mark VI — with SPI/INtools, ICAPS, Emerson AMS and GoCompletions for engineering and completion." },
+  { q: "Core I&C or AI — which comes first?", a: "Core I&C first: ICSS, pre-commissioning, commissioning/startup, functional testing, loop testing and maintenance. AI dashboards, automation and field apps are the second strength, built on that field experience." },
+  { q: "How do I contact him?", a: "Through LinkedIn — linkedin.com/in/jaissatish. Portfolio, project summary and recommendations are there; this page mirrors the same facts." },
+];
+const jsonLd = {
+  "@context": "https://schema.org", "@type": "Person", name: "Satish Kumar Jaiswal",
+  jobTitle: "Senior / Lead I&C Commissioning & Maintenance Engineer",
+  description: "15+ years GCC & Asia: pre-commissioning, commissioning, startup, functional testing, loop testing, maintenance. NEOM Green Hydrogen: 50,000+ loops at 99.2% first-pass, 85+ team coordinated.",
+  url: "https://jaissatish-web.github.io/instrumentation-hub/about/",
+  sameAs: ["https://www.linkedin.com/in/jaissatish/", "https://satishtalk.vercel.app/"],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Uttar Pradesh Technical University (UPTU)" },
+  knowsAbout: ["ICSS", "DCS", "SIS/ESD", "F&G", "Pre-commissioning", "Commissioning & Startup", "FAT/SAT", "Loop testing", "Maintenance & Reliability", "HART", "Fieldbus", "GE Mark VI"],
+  knowsLanguage: ["English", "Hindi"],
+};
+const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+
+function SectionTitle({ children, sub }: { children: React.ReactNode; sub?: string }) {
   return (
-    <div className="page-enter max-w-5xl mx-auto px-4 py-16">
-      {/* Header */}
-      <section className="mb-16">
-        <div className="flex flex-col md:flex-row gap-10 items-start">
-          <div className="w-32 h-32 rounded-xl bg-[var(--color-bg-card)] border border-[var(--color-border)] flex items-center justify-center text-5xl flex-shrink-0 shadow-lg">👨‍🔧</div>
-          <div className="flex-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--color-accent-blue)]/20 bg-[var(--color-accent-blue)]/5 mb-4">
-              <span className="pulse-dot"></span>
-              <span className="text-[9px] font-semibold uppercase tracking-[.12em] text-[var(--color-accent-blue)]" style={{fontFamily: "var(--font-mono)"}}>Open to GCC Opportunities</span>
-            </div>
-            <h1 className="text-5xl sm:text-6xl font-black text-[var(--color-text-primary)] mb-4 leading-[0.9]" style={{fontFamily: "var(--font-display)"}}>
-              Satish Kumar <span className="gradient-text">Jaiswal</span>
-            </h1>
-            <p className="text-base sm:text-lg font-semibold text-[var(--color-accent-blue)] mb-4" style={{fontFamily: "var(--font-mono)"}}>// Senior I&amp;C / Commissioning Engineer</p>
-            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed max-w-xl">
-              15+ years commissioning the world&rsquo;s most demanding industrial systems. NEOM Green Hydrogen Complex &middot; NSRP Vietnam &middot; ADNOC UAE. Every loop, every interlock, every handover &mdash; done right.
-            </p>
-            <div className="flex flex-wrap gap-3 mt-6">
-              <span className="cat-badge blue">📍 KSA / GCC Ready</span>
-              <span className="cat-badge cyan">🔄 Transferable Iqama</span>
-              <span className="cat-badge orange">✅ Immediately Available</span>
-              <span className="cat-badge green">🏆 Zero LTI &mdash; 15 Yrs</span>
-            </div>
-            <div className="flex gap-4 mt-8">
-                          <a href="mailto:jaissatish@gmail.com" className="btn-primary px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-[.08em] text-black" style={{background: "var(--color-accent-blue)", fontFamily: "var(--font-mono)", boxShadow: "0 0 20px rgba(0,180,255,0.3)"}}>Contact Me</a>
-                          <a href="https://linkedin.com/in/satish-jaiswal-ic" target="_blank" className="btn-ghost px-5 py-3 rounded-lg text-xs font-bold uppercase tracking-[.08em] border border-[var(--color-border)]" style={{fontFamily: "var(--font-mono)"}}>LinkedIn</a>
-                          <a href="/Satish_Jaiswal_Resume.pdf" download className="btn-ghost px-5 py-3 rounded-lg text-xs font-bold uppercase tracking-[.08em] border border-[var(--color-border)]" style={{fontFamily: "var(--font-mono)"}}>⬇ Résumé</a>
-                        </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="mb-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="glass-card rounded-xl p-6 text-center relative overflow-hidden">
-            <div className="absolute -bottom-5 -right-5 w-16 h-16 rounded-full" style={{background: "radial-gradient(circle, rgba(0,180,255,0.07), transparent)"}}></div>
-            <div className="text-3xl font-black text-[var(--color-accent-blue)]" style={{fontFamily: "var(--font-display)"}}>67K+</div>
-            <div className="text-xs font-semibold text-[var(--color-text-primary)] mt-2">Total Loop Checks</div>
-          </div>
-          <div className="glass-card rounded-xl p-6 text-center relative overflow-hidden">
-            <div className="absolute -bottom-5 -right-5 w-16 h-16 rounded-full" style={{background: "radial-gradient(circle, rgba(0,180,255,0.07), transparent)"}}></div>
-            <div className="text-3xl font-black text-[var(--color-text-primary)]" style={{fontFamily: "var(--font-display)"}}>8+</div>
-            <div className="text-xs font-semibold text-[var(--color-text-primary)] mt-2">Mega Projects</div>
-          </div>
-          <div className="glass-card rounded-xl p-6 text-center relative overflow-hidden">
-            <div className="absolute -bottom-5 -right-5 w-16 h-16 rounded-full" style={{background: "radial-gradient(circle, rgba(0,180,255,0.07), transparent)"}}></div>
-            <div className="text-3xl font-black text-[var(--color-accent-blue)]" style={{fontFamily: "var(--font-display)"}}>99.2%</div>
-            <div className="text-xs font-semibold text-[var(--color-text-primary)] mt-2">First-Pass Rate</div>
-          </div>
-          <div className="glass-card rounded-xl p-6 text-center relative overflow-hidden">
-            <div className="absolute -bottom-5 -right-5 w-16 h-16 rounded-full" style={{background: "radial-gradient(circle, rgba(0,224,144,0.08), transparent)"}}></div>
-            <div className="text-3xl font-black text-[var(--color-accent-green)]" style={{fontFamily: "var(--font-display)"}}>Zero</div>
-            <div className="text-xs font-semibold text-[var(--color-text-primary)] mt-2">LTI in 15 Years</div>
-          </div>
-        </div>
-      </section>
-
-      {/* Competency Grid */}
-      <section className="mb-16">
-        <div className="eye-badge">Core Disciplines</div>
-        <h2 className="text-3xl font-black text-[var(--color-text-primary)] mb-6" style={{fontFamily: "var(--font-display)"}}>
-          What I Do in the <span className="gradient-blue">Field</span>
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-          {[
-            {ico:"🔁",n:"Loop Testing",d:"End-to-end I/O verification · 4-20mA signal check · HART loop · DCS readback"},
-            {ico:"⚡",n:"Functional Testing",d:"Control system checks · alarm setpoints · shutdown sequence verification"},
-            {ico:"🛡",n:"Interlock Testing",d:"SIS/ESD logic vs C&E matrix · trip sequence · fail-safe direction"},
-            {ico:"📘",n:"Control Philosophy",d:"Validate control philosophy docs against P&IDs · DCS logic · sign-off"},
-            {ico:"📄",n:"Narrative Review",d:"Operating narrative development · start-up procedure validation"},
-            {ico:"🗺",n:"I/O Mapping",d:"Tag mapping · DCS point list cross-reference · cable schedule verification"},
-            {ico:"🔧",n:"Troubleshooting",d:"Live fault diagnosis · HART config · field defect close-out · punch clearance"},
-            {ico:"🔍",n:"Investigation",d:"Root cause analysis · near-miss · instrument deviation · corrective action"},
-            {ico:"⚠️",n:"MCC Trip Testing",d:"Motor control centre trip verification · start/stop permissive logic"},
-            {ico:"🚀",n:"Plant Start-Up",d:"Pre-PSSR checks · live commissioning · vendor coordination · punch close-out"},
-            {ico:"📊",n:"ITR / ICAPS",d:"A/B/C tracking · ICAPS database · GOC status · completion reporting"},
-            {ico:"📐",n:"Cause & Effect",d:"C&E matrix review · shutdown key · SIL sign-off · HAZOP action close-out"},
-          ].map((c, i) => (
-            <div key={i} className="rounded-lg p-3.5 border transition-all duration-200 hover:border-[var(--color-accent-blue)] hover:bg-white/[.03]" style={{background: "var(--color-bg-raise)", borderColor: "var(--color-border)"}}>
-              <div className="text-lg mb-1.5">{c.ico}</div>
-              <div className="text-[10px] font-semibold uppercase tracking-[.06em] text-[var(--color-text-primary)] mb-1" style={{fontFamily: "var(--font-mono)"}}>{c.n}</div>
-              <div className="text-[10.5px] text-[var(--color-text-muted)] leading-relaxed">{c.d}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Experience Timeline */}
-            <section className="mb-16 p-6 sm:p-8 rounded-xl border border-[var(--color-border)]" style={{background: "rgba(19,29,46,0.6)"}}>
-        <div className="eye-badge">Career Journey</div>
-        <h2 className="text-3xl font-black text-[var(--color-text-primary)] mb-10" style={{fontFamily: "var(--font-display)"}}>
-          Professional <span className="gradient-blue">Experience</span>
-        </h2>
-        
-        <div className="relative pl-8 border-l-2" style={{borderColor: "var(--color-accent-blue)"}}>
-          {[
-            { tag: "● Active", tagStyle: "rgb(0,180,255)", year: "Jul 2024 – Present", role: "Instrument Pre-Commissioning Engineer", org: "CCC — Air Products · NEOM Green Hydrogen Complex · $8.4B", pts: ["50,000+ loop checks ahead of schedule · 99.2% first-pass accuracy", "Functional testing of DCS/SIS — Siemens S7, ESD, F&G, SCADA", "Interlock testing against C&E matrix · trip logic and fail-safe confirmed", "Control philosophy review and narrative validation against P&IDs", "I/O mapping — DCS point list cross-referenced against final P&IDs", "MCC trip testing · start/stop permissive · overload relay verification", "Troubleshooting live commissioning defects · HART diagnostics · RCA", "ITR/ICAPS management — 50K+ tag items tracked to GOC/Released status", "Led 12+ engineers and 90+ field technicians daily", "PSSR punch-list close-out · system handover coordination to client"] },
-            { tag: "↑ Promoted", tagStyle: "rgb(0,180,255)", year: "Dec 2022 – Feb 2024", role: "Assistant Superintendent — Utility Maintenance", org: "PEC Ltd · NSRP (Asia's Largest Single-Train Refinery) · Vietnam", pts: ["Full utility commissioning — GTGs, STGs, boilers, HRSGs", "Honeywell Experion PKS — 8,000+ utility instrumentation points", "Interlock and MCC trip testing for all utility circuits", "F&G integrity, SIS validation, PLC interlock verification", "Troubleshooting field defects during live plant start-up activities", "Supervised 30+ engineers and technicians · zero safety incidents"] },
-            { tag: "Senior", tagStyle: "var(--color-text-muted)", year: "Dec 2020 – Nov 2022", role: "Senior Instrument Engineer", org: "PEC Ltd · NSRP Refinery · Vietnam", pts: ["12,000+ loop tests across DCS, SIS, SCADA systems", "Control narrative review and implementation vs P&IDs", "RCA investigations — reduced plant downtime by ~25%", "3,000+ instruments calibrated and performance-optimised"] },
-            { tag: "", tagStyle: "", year: "2018 – 2020", role: "I&C Engineer", org: "PEC Ltd · NSRP · Vietnam", pts: ["5,000+ loops · HART/Fieldbus · mapping · troubleshooting · start-up support"] },
-            { tag: "", tagStyle: "", year: "2018", role: "I&C Pre-Commissioning Engineer", org: "Bechtel · Al Taweelah Alumina · UAE", pts: ["Honeywell Experion · SILbus · C&E matrices · Bechtel standards · functional testing"] },
-            { tag: "", tagStyle: "", year: "2016 – 2018", role: "I&C Commissioning Engineer", org: "JGCS JV · NSRP · Vietnam", pts: ["Plant start-up · SCADA · Allen Bradley PLC · SIS · MCC trip testing · narrative review"] },
-            { tag: "", tagStyle: "", year: "2014 – 2016", role: "Instrument Commissioning Engineer", org: "Hyundai Engineering · ADNOC/TAKREER · UAE", pts: ["Foxboro DCS · Triconex ESD · BMS · ADNOC standards · interlock & functional testing"] },
-          ].map((exp, i) => (
-            <div key={i} className="relative mb-8 pl-4" style={{marginLeft: "-1px"}}>
-              <div className="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full border-2 z-10" style={{background: "var(--color-bg-primary)", borderColor: i === 0 ? "var(--color-accent-blue)" : "var(--color-border)"}}></div>
-              <div className="glass-card rounded-xl p-5 sm:p-6">
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  {exp.tag && <span className="text-[9px] font-semibold uppercase tracking-[.12em] px-2 py-1 rounded" style={{background: "rgba(0,180,255,0.08)", color: "var(--color-accent-blue)", border: "1px solid rgba(0,180,255,0.2)", fontFamily: "var(--font-mono)"}}>{exp.tag}</span>}
-                  <span className="text-[10px] text-[var(--color-text-muted)]" style={{fontFamily: "var(--font-mono)"}}>{exp.year}</span>
-                </div>
-                <div className="text-lg font-black uppercase tracking-[.02em] text-[var(--color-text-primary)]" style={{fontFamily: "var(--font-display)"}}>{exp.role}</div>
-                <div className="text-[11px] text-[var(--color-accent-blue)] mb-4" style={{fontFamily: "var(--font-mono)"}}>{exp.org}</div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                  {exp.pts.map((pt, j) => (
-                    <div key={j} className="text-xs text-[var(--color-text-secondary)] leading-relaxed pl-3 relative">
-                      <span className="absolute left-0 top-0.5" style={{color: "var(--color-accent-blue)"}}>▸</span>
-                      {pt}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Skills Matrix */}
-      <section className="mb-10">
-        <div className="eye-badge">Technical Arsenal</div>
-        <h2 className="text-3xl font-black text-[var(--color-text-primary)] mb-8" style={{fontFamily: "var(--font-display)"}}>
-          Core <span className="gradient-blue">Competencies</span>
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div className="glass-card rounded-xl p-6">
-            <div className="flex items-center gap-2 mb-5"><span className="text-lg">🖥</span><span className="text-sm font-bold uppercase tracking-[.04em] text-[var(--color-text-primary)]" style={{fontFamily: "var(--font-display)"}}>DCS Platforms</span></div>
-            {[{n:"Siemens S7 / PCS7",lv:"Expert",pct:97,c:"var(--color-accent-blue)"},{n:"Honeywell Experion PKS",lv:"Expert",pct:95,c:"var(--color-accent-blue)"},{n:"Foxboro I/A Series",lv:"Advanced",pct:88,c:"var(--color-accent-green)"},{n:"Yokogawa CENTUM VP",lv:"Proficient",pct:74,c:"var(--color-accent-orange)"}].map((s,i)=>(
-              <div key={i} className="mb-3"><div className="flex justify-between text-[11px] mb-1"><span className="text-[var(--color-text-secondary)]">{s.n}</span><span className="font-semibold text-[10px]" style={{color:s.c,fontFamily:"var(--font-mono)"}}>{s.lv}</span></div><div className="h-1.5 rounded-full" style={{background:"var(--color-bg-raise)"}}><div className="h-full rounded-full transition-all" style={{width:`${s.pct}%`,background:`linear-gradient(90deg, ${s.c}, ${s.c}88)`}}></div></div></div>
-            ))}
-          </div>
-          <div className="glass-card rounded-xl p-6">
-            <div className="flex items-center gap-2 mb-5"><span className="text-lg">🛡</span><span className="text-sm font-bold uppercase tracking-[.04em] text-[var(--color-text-primary)]" style={{fontFamily: "var(--font-display)"}}>SIS / ESD Systems</span></div>
-            {[{n:"Triconex TS3000",lv:"Expert",pct:93,c:"var(--color-accent-orange)"},{n:"Honeywell Safety Manager",lv:"Expert",pct:90,c:"var(--color-accent-orange)"},{n:"F&G / BMS / HIPS",lv:"Advanced",pct:87,c:"var(--color-accent-blue)"},{n:"IEC 61511 / SIL / LOPA",lv:"Advanced",pct:84,c:"var(--color-accent-blue)"}].map((s,i)=>(
-              <div key={i} className="mb-3"><div className="flex justify-between text-[11px] mb-1"><span className="text-[var(--color-text-secondary)]">{s.n}</span><span className="font-semibold text-[10px]" style={{color:s.c,fontFamily:"var(--font-mono)"}}>{s.lv}</span></div><div className="h-1.5 rounded-full" style={{background:"var(--color-bg-raise)"}}><div className="h-full rounded-full transition-all" style={{width:`${s.pct}%`,background:`linear-gradient(90deg, ${s.c}, ${s.c}88)`}}></div></div></div>
-            ))}
-          </div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
-          <div className="glass-card rounded-xl p-6">
-            <div className="flex items-center gap-2 mb-5"><span className="text-lg">⚡</span><span className="text-sm font-bold uppercase tracking-[.04em] text-[var(--color-text-primary)]" style={{fontFamily: "var(--font-display)"}}>Commissioning Disciplines</span></div>
-            <div className="flex flex-wrap gap-2">
-              {["Loop Testing","Functional Testing","Interlock Testing","MCC Trip Testing","Control Philosophy","Narrative Review","I/O Mapping","Tag Mapping","Troubleshooting","RCA / Investigation","FAT / SAT","PSSR","System Handover","Punch-List Close","ITR / ICAPS","Pre-Commissioning","Plant Start-Up","HAZOP / C&E","Cause & Effect Matrix","GOC / Released Status"].map((t,i)=>(
-                <span key={i} className="text-[9px] font-semibold uppercase tracking-[.05em] px-2 py-1 rounded border text-[var(--color-text-muted)]" style={{background:"var(--color-bg-raise)",borderColor:"var(--color-border)",fontFamily:"var(--font-mono)"}}>{t}</span>
-              ))}
-            </div>
-          </div>
-          <div className="glass-card rounded-xl p-6">
-            <div className="flex items-center gap-2 mb-5"><span className="text-lg">📡</span><span className="text-sm font-bold uppercase tracking-[.04em] text-[var(--color-text-primary)]" style={{fontFamily: "var(--font-display)"}}>Field Instruments</span></div>
-            <div className="flex flex-wrap gap-2">
-              {["HART Protocol","Foundation Fieldbus","Control Valves","Smart Positioners","Solenoid Valves","Process Analysers","Vibration Monitoring","Coriolis / Ultrasonic","Allen Bradley PLC","SCADA / HMI","Emerson AMS / 475","SPI / INtools","ICAPS","SAP PM / CMMS"].map((t,i)=>(
-                <span key={i} className="text-[9px] font-semibold uppercase tracking-[.05em] px-2 py-1 rounded border text-[var(--color-text-muted)]" style={{background:"var(--color-bg-raise)",borderColor:"var(--color-border)",fontFamily:"var(--font-mono)"}}>{t}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section>
-        <div className="eye-badge">Get In Touch</div>
-        <h2 className="text-3xl font-black text-[var(--color-text-primary)] mb-8" style={{fontFamily: "var(--font-display)"}}>
-          Let&rsquo;s Build <span className="gradient-blue">Something Great</span>
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-7">
-              Available immediately for I&C Superintendent, Senior Commissioning Engineer, ICSS Lead and E&I Superintendent roles across the GCC. Transferable Iqama &mdash; no notice period.
-            </p>
-            <div className="space-y-3">
-              {[{ico:"📞",l:"Phone / WhatsApp",v:"+966 554 803 735",h:"tel:+966554803735"},{ico:"✉️",l:"Email",v:"jaissatish@gmail.com",h:"mailto:jaissatish@gmail.com"},{ico:"💼",l:"LinkedIn",v:"Connect on LinkedIn →",h:"https://linkedin.com/in/satish-jaiswal-ic"}].map((c,i)=>(
-                <a key={i} href={c.h} target={c.h.startsWith("http")?"_blank":"_self"} className="flex items-center gap-3 p-4 rounded-lg border transition-all hover:translate-x-1" style={{background:"var(--color-bg-card)",borderColor:"var(--color-border)"}}>
-                  <div className="w-9 h-9 rounded-md border flex items-center justify-center text-sm flex-shrink-0" style={{background:"var(--color-bg-raise)",borderColor:"var(--color-border)"}}>{c.ico}</div>
-                  <div>
-                    <div className="text-[9px] font-semibold uppercase tracking-[.16em] text-[var(--color-text-muted)]" style={{fontFamily:"var(--font-mono)"}}>{c.l}</div>
-                    <div className="text-sm font-semibold text-[var(--color-text-primary)]">{c.v}</div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-          <div className="rounded-xl p-6 sm:p-8" style={{background:"var(--color-bg-card)",border:"1px solid var(--color-border)"}}>
-            <div className="text-xl font-black uppercase tracking-[.03em] text-[var(--color-text-primary)] mb-6" style={{fontFamily:"var(--font-display)"}}>Send a Message</div>
-            <ContactForm />
-          </div>
-        </div>
-      </section>
-    </div>
+    <Reveal>
+      <h2 className="text-[clamp(26px,7vw,36px)] font-black leading-tight text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>{children}</h2>
+      {sub ? <p className="mt-2 text-base leading-relaxed text-[var(--color-text-secondary)]">{sub}</p> : null}
+    </Reveal>
   );
 }
 
-// Simple client form component
-function ContactForm() {
-  const [sent, setSent] = React.useState(false);
-  const [name, setName] = React.useState("");
-  const [email, setEmail] = React.useState("");
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-    setSent(true);
-    setTimeout(() => setSent(false), 3000);
-  };
-
+export default function AboutPage() {
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="mb-4">
-        <label className="text-[9px] font-semibold uppercase tracking-[.16em] text-[var(--color-text-muted)] block mb-1.5" style={{fontFamily:"var(--font-mono)"}}>Full Name</label>
-        <input className="w-full px-3 py-2.5 rounded-md text-sm bg-[var(--color-bg-raise)] border border-[var(--color-border)] text-[var(--color-text-primary)] outline-none focus:border-[var(--color-accent-blue)]" type="text" placeholder="Your name" value={name} onChange={e => setName(e.target.value)} />
-      </div>
-      <div className="mb-4">
-        <label className="text-[9px] font-semibold uppercase tracking-[.16em] text-[var(--color-text-muted)] block mb-1.5" style={{fontFamily:"var(--font-mono)"}}>Email</label>
-        <input className="w-full px-3 py-2.5 rounded-md text-sm bg-[var(--color-bg-raise)] border border-[var(--color-border)] text-[var(--color-text-primary)] outline-none focus:border-[var(--color-accent-blue)]" type="email" placeholder="your@email.com" value={email} onChange={e => setEmail(e.target.value)} />
-      </div>
-      <div className="mb-5">
-        <label className="text-[9px] font-semibold uppercase tracking-[.16em] text-[var(--color-text-muted)] block mb-1.5" style={{fontFamily:"var(--font-mono)"}}>Message</label>
-        <textarea className="w-full px-3 py-2.5 rounded-md text-sm bg-[var(--color-bg-raise)] border border-[var(--color-border)] text-[var(--color-text-primary)] outline-none focus:border-[var(--color-accent-blue)]" rows={4} placeholder="Tell me about the role or project..."></textarea>
-      </div>
-      <button type="submit" className="w-full py-2.5 rounded-md text-[10px] font-bold uppercase tracking-[.09em] text-black transition-all hover:shadow-lg" style={{background:"var(--color-accent-blue)",fontFamily:"var(--font-mono)",boxShadow:"0 0 15px rgba(0,180,255,0.2)"}}>
-        {sent ? "✓ Message Sent!" : "Send Message →"}
-      </button>
-    </form>
+    <div className="page-enter mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+
+      {/* 1 HERO */}
+      <section className="hero-shine relative -mx-4 overflow-hidden px-4 pb-10 pt-10 sm:-mx-6 sm:px-6 sm:pt-14" style={{ background: "linear-gradient(135deg,#06283d 0%,#0a1f4d 38%,#2a1052 72%,#4d1608 100%)" }}>
+        <div className="orb orb-cyan" style={{ top: "-20%", right: "-10%" }} />
+        <div className="relative">
+          <div className="flex items-center gap-4">
+            <div className="flex h-20 w-20 flex-none items-center justify-center rounded-3xl text-3xl font-black text-black shadow-2xl sm:h-24 sm:w-24" style={{ background: "linear-gradient(135deg,#00e5ff,#00e676 55%,#ffb020)", fontFamily: "var(--font-display)" }} aria-label="Satish Kumar Jaiswal monogram">SJ</div>
+            <div className="min-w-0">
+              <p className="inline-flex items-center gap-2 rounded-full border border-[#00e676]/50 bg-black/30 px-3 py-1.5 text-[11px] font-black uppercase tracking-[.12em] text-[#00e676]"><span className="pulse-dot" /> Open to GCC senior roles</p>
+              <p className="mt-2 text-sm font-bold text-[#b9cbe4]">📍 Saudi Arabia · NEOM · 15+ yrs GCC &amp; Asia</p>
+            </div>
+          </div>
+          <h1 className="mt-6 text-[clamp(34px,9.5vw,60px)] font-black leading-[1.02] text-white" style={{ fontFamily: "var(--font-display)" }}>Satish Kumar <span className="gradient-text">Jaiswal</span></h1>
+          <p className="mt-3 text-[clamp(19px,5.4vw,28px)] leading-snug"><RotatingTitles titles={TITLES} /></p>
+          <p className="mt-4 max-w-3xl text-base font-semibold leading-relaxed text-[#d7e6fa] sm:text-lg">Senior / Lead I&amp;C Commissioning &amp; Maintenance Engineer | AI-Enabled Startup, FAT/SAT &amp; Dashboards | NEOM | ICSS, DCS/SIS/ESD/F&amp;G | PMC/EPC Refinery, Oil &amp; Gas, Power | 15+ Yrs GCC &amp; Asia</p>
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="text-sm font-black uppercase tracking-wide text-[#00e676]">Open to:</span>
+            {OPEN_TO.map((c) => <span key={c} className="rounded-full border border-white/25 bg-black/30 px-3.5 py-2 text-sm font-bold text-white">{c}</span>)}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noreferrer" className="flex min-h-[52px] items-center rounded-2xl bg-[#00e5ff] px-6 text-base font-black text-black active:scale-95">Connect on LinkedIn</a>
+            <Link href="/tools" className="flex min-h-[52px] items-center rounded-2xl border-2 border-white/40 px-6 text-base font-black text-white active:scale-95">See my field tools</Link>
+          </div>
+          <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {[
+              { v: <Counter to={67} suffix="k+" />, l: "Cumulative loop checks", c: "#00e5ff" },
+              { v: <Counter to={99.2} suffix="%" decimals={1} />, l: "First-pass at NEOM", c: "#00e676" },
+              { v: <Counter to={85} suffix="+" />, l: "Team coordinated", c: "#ffb020" },
+              { v: <Counter to={15} suffix="+" />, l: "Years GCC & Asia", c: "#ff6b35" },
+            ].map((s) => (
+              <div key={s.l} className="rounded-3xl border border-white/15 bg-black/35 p-4">
+                <div className="text-3xl font-black sm:text-4xl" style={{ color: s.c, fontFamily: "var(--font-display)" }}>{s.v}</div>
+                <div className="mt-1 text-sm font-bold text-[#d7e6fa]">{s.l}</div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-sm font-bold text-[#b9cbe4]">50,000+ loops at NEOM · 8+ mega-projects · 4 countries · English fluent · Hindi native</p>
+        </div>
+      </section>
+
+      {/* 2 ABOUT */}
+      <section className="pt-12">
+        <SectionTitle sub="The same story as my LinkedIn — website and profile match, fact for fact.">About <span className="gradient-text">me</span></SectionTitle>
+        <Reveal>
+          <div className="mt-5 space-y-4 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 text-base leading-relaxed text-[var(--color-text-secondary)] sm:p-7 sm:text-lg">
+            <p><b className="text-[var(--color-text-primary)]">Senior / Lead Instrumentation &amp; Control engineer with 15+ years across GCC and Asia</b> — pre-commissioning, commissioning, startup, functional testing, loop testing, maintenance and reliability for refinery, oil &amp; gas, petrochemical, alumina, power and green hydrogen plants.</p>
+            <p>Currently supporting the <b className="text-[var(--color-text-primary)]">NEOM Green Hydrogen Complex, Saudi Arabia</b> — the world&apos;s largest green hydrogen facility — where I have managed <b className="text-[var(--color-text-primary)]">50,000+ loop checks at 99.2% first-pass accuracy</b> and coordinated <b className="text-[var(--color-text-primary)]">85+ supervisors and technicians</b> across ICSS, DCS, SIS/ESD, F&amp;G, electrolyser and third-party vendor packages.</p>
+            <p>Before NEOM, five-plus years at <b className="text-[var(--color-text-primary)]">NSRP Vietnam (200,000 BPD)</b>, Asia&apos;s largest single-train refinery — progressing from I&amp;C Engineer to Assistant Superintendent across utilities, steam and gas turbines, boilers and process units — and direct <b className="text-[var(--color-text-primary)]">ADNOC project delivery in Abu Dhabi</b> with Hyundai (TAKREER Base Oil) and Bechtel (Al Taweelah Alumina).</p>
+            <p>My strength is the full life of a loop and a system: <b className="text-[var(--color-text-primary)]">prove it in pre-commissioning, start it up safely, then keep it reliable</b> — RCA, trip investigation, first-up alarm and SOE analysis, bad-actor rectification. Core I&amp;C first; <b className="text-[var(--color-text-primary)]">AI dashboards, automation and field apps second</b>, built from real commissioning pain, not theory.</p>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 3 EXPERTISE */}
+      <section className="pt-12">
+        <SectionTitle sub="Balanced identity — not loop-test only. Eight strengths, each proven on mega-projects.">What I can <span className="gradient-text">do</span></SectionTitle>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {EXPERTISE.map((e, i) => (
+            <Reveal key={e.name} delay={(i % 2) * 70}>
+              <article className="h-full rounded-3xl border bg-[var(--color-bg-card)] p-5" style={{ borderColor: e.color }}>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl text-2xl" style={{ background: `${e.color}22` }} aria-hidden="true">{e.icon}</span>
+                  <h3 className="text-lg font-black leading-snug" style={{ color: e.color }}>{e.name}</h3>
+                </div>
+                <p className="mt-3 text-base leading-relaxed text-[var(--color-text-secondary)]">{e.desc}</p>
+                <ul className="mt-3 space-y-1.5">
+                  {e.points.map((p) => <li key={p} className="flex gap-2 text-sm font-bold text-[var(--color-text-primary)]"><span style={{ color: e.color }}>▸</span>{p}</li>)}
+                </ul>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* 4 LIVE VISUALS */}
+      <section className="pt-12">
+        <SectionTitle sub="Real loops I commission — touch every visual. It moves because the plant moves.">My world, <span className="gradient-text">alive</span></SectionTitle>
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
+          <Reveal><ClosedLoopVisual /></Reveal>
+          <Reveal delay={80}><ControlValveVisual /></Reveal>
+          <Reveal><CompressorVisual /></Reveal>
+          <Reveal delay={80}><PidVisual /></Reveal>
+        </div>
+      </section>
+
+      {/* 5 JOURNEY */}
+      <section className="pt-12">
+        <SectionTitle sub="15 years, 8+ mega-projects, 4 countries — role by role, with the proof.">Career <span className="gradient-text">journey</span></SectionTitle>
+        <div className="relative mt-6 space-y-4 border-l-2 border-[var(--color-border)] pl-5 sm:pl-7">
+          {JOURNEY.map((j, i) => (
+            <Reveal key={j.when + j.role} delay={i * 40}>
+              <article className="relative rounded-3xl border bg-[var(--color-bg-card)] p-5" style={{ borderColor: j.color }}>
+                <span className="absolute -left-[27px] top-6 h-3.5 w-3.5 rounded-full sm:-left-[35px]" style={{ background: j.color, boxShadow: `0 0 12px ${j.color}` }} />
+                <p className="text-sm font-black uppercase tracking-wide" style={{ color: j.color }}>{j.when}</p>
+                <h3 className="mt-1 text-lg font-black leading-snug text-[var(--color-text-primary)]">{j.role}</h3>
+                <p className="mt-0.5 text-base font-bold text-[var(--color-text-secondary)]">{j.where}</p>
+                <p className="mt-2 inline-block rounded-full px-3 py-1.5 text-xs font-black uppercase tracking-wide text-black" style={{ background: j.color }}>{j.tag}</p>
+                <ul className="mt-3 space-y-2">
+                  {j.bullets.map((b) => <li key={b} className="flex gap-2 text-base leading-relaxed text-[var(--color-text-secondary)]"><span className="flex-none font-black" style={{ color: j.color }}>▸</span>{b}</li>)}
+                </ul>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* 6 SYSTEMS */}
+      <section className="pt-12">
+        <SectionTitle sub="Platforms, tools and field instruments — hands-on, not just names on a CV.">Systems &amp; <span className="gradient-text">platforms</span></SectionTitle>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {SYSTEMS.map((g, i) => (
+            <Reveal key={g.group} delay={(i % 2) * 70}>
+              <div className="h-full rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5">
+                <h3 className="text-base font-black uppercase tracking-wide" style={{ color: g.color }}>{g.group}</h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {g.items.map((s) => <span key={s} className="rounded-full border px-3.5 py-2 text-sm font-bold text-[var(--color-text-primary)]" style={{ borderColor: g.color, background: `${g.color}14` }}>{s}</span>)}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* 7 PROJECTS */}
+      <section className="pt-12">
+        <SectionTitle sub="Built from field problems I lived — for technicians, engineers and commissioning teams.">Built by <span className="gradient-text">me</span></SectionTitle>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {PROJECTS.map((p, i) => (
+            <Reveal key={p.name} delay={(i % 2) * 70}>
+              <a href={p.href} target={p.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="block h-full rounded-3xl border bg-[var(--color-bg-card)] p-5 active:scale-[.98]" style={{ borderColor: p.color }}>
+                <h3 className="text-xl font-black" style={{ color: p.color }}>{p.name}</h3>
+                <p className="mt-2 text-base leading-relaxed text-[var(--color-text-secondary)]">{p.desc}</p>
+                <p className="mt-4 flex min-h-[44px] items-center text-base font-black text-[var(--color-text-primary)]">{p.cta}</p>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* 8 EDUCATION */}
+      <section className="pt-12">
+        <SectionTitle>Education</SectionTitle>
+        <Reveal>
+          <div className="mt-5 flex items-center gap-4 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 sm:p-6">
+            <span className="flex h-16 w-16 flex-none items-center justify-center rounded-3xl bg-[#ffb020]/15 text-4xl" aria-hidden="true">🎓</span>
+            <div>
+              <h3 className="text-lg font-black leading-snug text-[var(--color-text-primary)]">B.Tech — Electronics &amp; Communication Engineering</h3>
+              <p className="mt-1 text-base text-[var(--color-text-secondary)]">Uttar Pradesh Technical University (UPTU), India · 2012</p>
+              <p className="mt-1 text-sm font-bold text-[var(--color-text-secondary)]">Languages: English (fluent) · Hindi (native)</p>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 9 FAQ + CTA */}
+      <section className="pt-12">
+        <SectionTitle>Recruiter <span className="gradient-text">questions</span></SectionTitle>
+        <div className="mt-5 space-y-3">
+          {FAQ.map((f) => (
+            <Reveal key={f.q}>
+              <details className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5">
+                <summary className="flex min-h-[44px] cursor-pointer items-center text-base font-black text-[var(--color-text-primary)]">{f.q}</summary>
+                <p className="mt-2 text-base leading-relaxed text-[var(--color-text-secondary)]">{f.a}</p>
+              </details>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal>
+          <div className="hero-shine mt-8 rounded-3xl p-6 sm:p-8" style={{ background: "linear-gradient(135deg,#06384d,#123a7a 55%,#3d1454)" }}>
+            <h2 className="text-2xl font-black text-white sm:text-3xl" style={{ fontFamily: "var(--font-display)" }}>Need a loop, a system, a startup — done right first time?</h2>
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-[#d7e6fa]">67,000+ loops · 99.2% first-pass at NEOM · 85+ team led · open to Saudi Arabia, UAE, Qatar, Oman and Kuwait. Let us talk on LinkedIn.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noreferrer" className="inline-flex min-h-[52px] items-center rounded-2xl bg-[#00e676] px-7 text-base font-black text-black active:scale-95">Message Satish on LinkedIn →</a>
+              <Link href="/tools" className="inline-flex min-h-[52px] items-center rounded-2xl border-2 border-white/40 px-7 text-base font-black text-white active:scale-95">Try my field tools</Link>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { blogPosts } from "@/data/blog";
+import { ClosedLoopVisual, Reveal } from "@/components/visuals/LiveVisuals";
 
 const quickTools = [
   { icon: "〰️", title: "4–20 mA Signal", desc: "Percent ↔ milliamp, live", href: "/tools#ma" },
@@ -83,6 +84,11 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Live loop — animation visible immediately */}
+      <section aria-label="Live closed loop visual" className="pb-10">
+        <Reveal><ClosedLoopVisual /></Reveal>
       </section>
 
       {/* Quick tools */}
