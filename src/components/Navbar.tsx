@@ -1,112 +1,100 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/knowledge", label: "Knowledge Base" },
   { href: "/tools", label: "Tools" },
+  { href: "/knowledge", label: "Learn" },
   { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About Satish" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname() || "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
   return (
-    <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "glass shadow-lg shadow-black/20"
-            : "bg-transparent"
-        }`}
-        style={{ height: "72px" }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="w-8 h-8 rounded-md bg-[var(--color-accent-blue)]/10 border border-[var(--color-accent-blue)]/30 flex items-center justify-center text-xs font-bold text-[var(--color-accent-blue)]" style={{fontFamily: "var(--font-mono)"}}>IH</span>
-            <div>
-              <span className="text-sm font-bold text-[var(--color-text-primary)]" style={{fontFamily: "var(--font-display)"}}>Instrumentation Hub</span>
-              <span className="text-[9px] text-[var(--color-text-muted)] block uppercase tracking-[.12em]" style={{fontFamily: "var(--font-mono)"}}>Engineering Knowledge Base</span>
-            </div>
-          </Link>
-
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="px-3 py-2 rounded-md text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-white/5 transition-all"
-              >
-                {l.label}
-              </Link>
-            ))}
-            <Link
-              href="/knowledge"
-              className="ml-4 px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-[.08em]"
-              style={{
-                background: "var(--color-accent-blue)",
-                color: "#000",
-                fontFamily: "var(--font-mono)",
-                boxShadow: "0 0 20px rgba(0,180,255,0.3)",
-              }}
-            >
-              Explore Hub
-            </Link>
-          </div>
-
-          <button
-            className="md:hidden p-2 rounded-md text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "glass shadow-lg shadow-black/25" : ""}`}
+      style={{
+        height: "72px",
+        background: scrolled ? undefined : "rgba(6,11,22,0.72)",
+        backdropFilter: "blur(18px) saturate(160%)",
+        borderBottom: "1px solid rgba(46,76,126,0.55)",
+      }}
+    >
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex min-h-[48px] items-center gap-3" aria-label="Instrumentation Smart Hub home">
+          <span
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-black text-black"
+            style={{ background: "linear-gradient(135deg,#00b4ff,#00e676)", fontFamily: "var(--font-mono)" }}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              {mobileOpen ? (
-                <path d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        </div>
-      </nav>
+            IH
+          </span>
+          <span>
+            <span className="block text-sm font-black leading-tight text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+              Instrumentation Smart Hub
+            </span>
+            <span className="block text-[11px] font-semibold uppercase tracking-[.12em] text-[var(--color-text-secondary)]" style={{ fontFamily: "var(--font-mono)" }}>
+              Tools · Learn · Portfolio
+            </span>
+          </span>
+        </Link>
 
-      {/* Mobile Drawer */}
-      <div
-        className={`fixed inset-0 z-40 transition-opacity duration-300 ${
-          mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-        style={{ background: "rgba(10,14,23,0.95)", backdropFilter: "blur(20px)" }}
-      >
-        <div className="flex flex-col items-center justify-center h-full gap-6">
+        <nav aria-label="Desktop" className="hidden items-center gap-1 md:flex">
           {navLinks.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="text-2xl font-bold text-[var(--color-text-primary)] hover:text-[var(--color-accent-blue)] transition-colors"
-              style={{fontFamily: "var(--font-display)"}}
-              onClick={() => setMobileOpen(false)}
+              aria-current={isActive(l.href) ? "page" : undefined}
+              className={`flex min-h-[48px] items-center rounded-xl px-3 text-sm font-bold transition-colors ${
+                isActive(l.href)
+                  ? "bg-white/10 text-[var(--color-accent-cyan)]"
+                  : "text-[var(--color-text-secondary)] hover:bg-white/5 hover:text-[var(--color-text-primary)]"
+              }`}
             >
               {l.label}
             </Link>
           ))}
-          <button
-            className="absolute top-6 right-6 text-2xl text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] bg-none border-none"
-            onClick={() => setMobileOpen(false)}
+          <Link
+            href="/search"
+            aria-label="Search tools and articles"
+            className="ml-2 flex min-h-[48px] items-center rounded-xl border border-[var(--color-border-light)] px-4 text-sm font-bold text-[var(--color-text-primary)]"
           >
-            ✕
-          </button>
-        </div>
+            ⌕ Search
+          </Link>
+          <a
+            href="https://www.linkedin.com/in/jaissatish/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-2 flex min-h-[48px] items-center rounded-xl px-4 text-sm font-black text-black"
+            style={{ background: "var(--color-accent-blue)" }}
+          >
+            in LinkedIn
+          </a>
+        </nav>
+
+        <Link
+          href="/search"
+          aria-label="Search tools and articles"
+          className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--color-border-light)] text-2xl text-[var(--color-text-primary)] active:scale-95 md:hidden"
+        >
+          ⌕
+        </Link>
       </div>
-    </>
+    </header>
   );
 }
