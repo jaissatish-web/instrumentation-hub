@@ -60,7 +60,7 @@ export function RotatingTitles({ titles }: { titles: string[] }) {
   return (
     <span className="relative inline-block min-h-[1.5em] align-top" aria-live="polite">
       {titles.map((t, k) => (
-        <span key={t} className="block font-black text-[var(--color-accent-cyan)]" style={{
+        <span key={t} className="block font-semibold tracking-[-0.01em] text-[var(--color-accent-cyan)]" style={{
           position: k === i ? "relative" : "absolute", left: 0, top: 0, whiteSpace: "nowrap",
           opacity: k === i ? 1 : 0, transform: k === i ? "translateY(0)" : "translateY(10px)",
           transition: "opacity .45s ease, transform .45s ease",
@@ -70,8 +70,8 @@ export function RotatingTitles({ titles }: { titles: string[] }) {
   );
 }
 
-const frame = "overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-panel)]";
-const caption = "px-4 pb-4 pt-2 text-sm leading-relaxed text-[var(--color-text-secondary)]";
+const frame = "flex h-full flex-col overflow-hidden rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-panel)]";
+const caption = "px-5 pb-5 pt-2 text-sm font-normal leading-[1.65] text-[var(--color-text-secondary)]";
 
 /* ---------- Closed loop: transmitter -> JB -> marshalling -> DCS -> valve ---------- */
 export function ClosedLoopVisual({ compact = false }: { compact?: boolean }) {
@@ -103,7 +103,7 @@ export function ClosedLoopVisual({ compact = false }: { compact?: boolean }) {
         {boxes.map((b) => (
           <g key={b.label}>
             <rect x={b.x + 34} y="86" width="52" height="34" rx="8" fill="#12203c" stroke={b.color} strokeWidth="2" />
-            <text x={b.x + 60} y="101" textAnchor="middle" fontSize="11" fontWeight="800" fill={b.color}>{b.label}</text>
+            <text x={b.x + 60} y="101" textAnchor="middle" fontSize="11" fontWeight="600" fill={b.color}>{b.label}</text>
             <text x={b.x + 60} y="114" textAnchor="middle" fontSize="7.5" fill="#b9cbe4">{b.sub}</text>
             <line x1={b.x + 60} y1="62" x2={b.x + 60} y2="86" stroke={b.color} strokeWidth="2" className="flow-line" />
           </g>
@@ -118,7 +118,7 @@ export function ClosedLoopVisual({ compact = false }: { compact?: boolean }) {
       </svg>
       {!compact && (
         <div className="px-4 pb-2">
-          <label className="text-sm font-bold text-[var(--color-text-primary)]">Try it — tank level: {pv}%</label>
+          <label className="text-sm font-medium text-[var(--color-text-primary)]">Try it — tank level: {pv}%</label>
           <input type="range" min={0} max={100} value={pv} onChange={(e) => setPv(+e.target.value)}
             className="h-11 w-full accent-[#00e5ff]" aria-label="Tank level percent" />
         </div>
@@ -144,7 +144,7 @@ export function ControlValveVisual() {
         </defs>
         {/* actuator */}
         <ellipse cx="160" cy="34" rx="62" ry="24" fill="url(#act)" stroke="#ffb020" strokeWidth="2" />
-        <text x="160" y="38" textAnchor="middle" fontSize="10" fontWeight="800" fill="#1a0e02">DIAPHRAGM ACTUATOR</text>
+        <text x="160" y="38" textAnchor="middle" fontSize="10" fontWeight="600" fill="#1a0e02">DIAPHRAGM ACTUATOR</text>
         {/* yoke + stem */}
         <path d="M118 52 L140 108 M202 52 L180 108" stroke="#8fb0d8" strokeWidth="6" />
         <g style={{ transform: `translateY(${-lift}px)`, transition: "transform .7s cubic-bezier(.4,0,.2,1)" }}>
@@ -175,18 +175,18 @@ export function ControlValveVisual() {
             </g>
           ))}
           <path d={`M282 ${162 - cmd * 1.1} l-12 -7 v14 z`} fill="#ff3d5c" style={{ transition: "all .7s cubic-bezier(.4,0,.2,1)" }} />
-          <text x="303" y="44" textAnchor="middle" fontSize="9" fontWeight="800" fill="#b9cbe4">TRAVEL %</text>
+          <text x="303" y="44" textAnchor="middle" fontSize="9" fontWeight="600" fill="#b9cbe4">TRAVEL %</text>
         </g>
         {/* positioner */}
         <rect x="36" y="52" width="56" height="34" rx="8" fill="#12203c" stroke="#ffb020" strokeWidth="2" />
-        <text x="64" y="66" textAnchor="middle" fontSize="8" fontWeight="800" fill="#ffb020">POSITIONER</text>
+        <text x="64" y="66" textAnchor="middle" fontSize="8" fontWeight="600" fill="#ffb020">POSITIONER</text>
         <text x="64" y="79" textAnchor="middle" fontSize="9" fill="#f2f7ff">{(4 + cmd * 0.16).toFixed(1)} mA</text>
         <path d="M92 60 C120 44 130 40 150 34" stroke="#ffb020" strokeWidth="2" fill="none" className="flow-line-slow" />
       </svg>
       <div className="flex flex-wrap gap-2 px-4 pb-2">
         {[0, 25, 50, 70, 100].map((v) => (
           <button key={v} onClick={() => setCmd(v)} aria-pressed={cmd === v}
-            className={`min-h-[44px] flex-1 rounded-xl px-3 text-base font-black active:scale-95 ${cmd === v ? "bg-[#ff6b35] text-black" : "border border-[var(--color-border-light)] text-[var(--color-text-primary)]"}`}>
+            className={`min-h-[44px] flex-1 rounded-xl px-3 text-base font-semibold active:scale-95 ${cmd === v ? "bg-[#ff6b35] text-black" : "border border-[var(--color-border-light)] text-[var(--color-text-primary)]"}`}>
             {v}%
           </button>
         ))}
@@ -213,7 +213,7 @@ export function CompressorVisual() {
         <rect x="30" y="118" width="300" height="14" rx="4" fill="#2e4c7e" />
         {/* motor */}
         <rect x="36" y="62" width="86" height="56" rx="12" fill="#12203c" stroke="#00b4ff" strokeWidth="2" />
-        <text x="79" y="86" textAnchor="middle" fontSize="10" fontWeight="800" fill="#00b4ff">MOTOR</text>
+        <text x="79" y="86" textAnchor="middle" fontSize="10" fontWeight="600" fill="#00b4ff">MOTOR</text>
         <text x="79" y="102" textAnchor="middle" fontSize="9" fill="#b9cbe4">{Math.round(speed * 50)} rpm</text>
         {/* coupling + compressor */}
         <rect x="122" y="82" width="34" height="16" fill="#ffb020" />
@@ -229,8 +229,8 @@ export function CompressorVisual() {
         <circle cx="262" cy="58" r="7" fill="#c86bff" />
         <path d="M262 58 C292 44 300 40 316 40" stroke="#c86bff" strokeWidth="2" fill="none" className="flow-line" />
         <rect x="286" y="18" width="66" height="48" rx="8" fill="#0a1426" stroke="#c86bff" strokeWidth="2" />
-        <text x="319" y="34" textAnchor="middle" fontSize="8" fontWeight="800" fill="#c86bff">MMS VIB</text>
-        <text x="319" y="52" textAnchor="middle" fontSize="13" fontWeight="900" fill={ok ? "#00e676" : "#ff3d5c"}>{rms} mm/s</text>
+        <text x="319" y="34" textAnchor="middle" fontSize="8" fontWeight="600" fill="#c86bff">MMS VIB</text>
+        <text x="319" y="52" textAnchor="middle" fontSize="13" fontWeight="700" fill={ok ? "#00e676" : "#ff3d5c"}>{rms} mm/s</text>
         {/* vibration bars */}
         {[0, 1, 2, 3, 4, 5].map((k) => (
           <rect key={k} x={292 + k * 10} y={104 - (8 + ((k * 7 + speed) % 22))} width="6"
@@ -239,7 +239,7 @@ export function CompressorVisual() {
         ))}
       </svg>
       <div className="px-4 pb-2">
-        <label className="text-sm font-bold text-[var(--color-text-primary)]">Try it — machine speed: {speed}%</label>
+        <label className="text-sm font-medium text-[var(--color-text-primary)]">Try it — machine speed: {speed}%</label>
         <input type="range" min={0} max={100} value={speed} onChange={(e) => setSpeed(+e.target.value)}
           className="h-11 w-full accent-[#c86bff]" aria-label="Compressor speed percent" />
       </div>
@@ -267,22 +267,22 @@ export function PidVisual() {
           <line key={y} x1="52" y1={y} x2="336" y2={y} stroke="#2e4c7e" strokeWidth="1" opacity=".55" />
         ))}
         <line x1="52" y1="60" x2="336" y2="60" stroke="#00e676" strokeWidth="2" strokeDasharray="7 5" />
-        <text x="330" y="52" textAnchor="end" fontSize="10" fontWeight="800" fill="#00e676">SETPOINT 60%</text>
+        <text x="330" y="52" textAnchor="end" fontSize="10" fontWeight="600" fill="#00e676">SETPOINT 60%</text>
         <path d={paths[key]} fill="none" stroke="#00e5ff" strokeWidth="4" strokeLinecap="round" className="pid-line" key={key} />
         {/* axes */}
         <line x1="52" y1="20" x2="52" y2="160" stroke="#e8f1fc" strokeWidth="2" />
         <line x1="52" y1="160" x2="336" y2="160" stroke="#e8f1fc" strokeWidth="2" />
-        <text x="16" y="95" fontSize="10" fontWeight="800" fill="#f2f7ff" transform="rotate(-90 16 95)" textAnchor="middle">PV % (process value)</text>
-        <text x="194" y="182" textAnchor="middle" fontSize="10" fontWeight="800" fill="#f2f7ff">TIME →</text>
+        <text x="16" y="95" fontSize="10" fontWeight="600" fill="#f2f7ff" transform="rotate(-90 16 95)" textAnchor="middle">PV % (process value)</text>
+        <text x="194" y="182" textAnchor="middle" fontSize="10" fontWeight="600" fill="#f2f7ff">TIME →</text>
         {[0, 25, 50, 75, 100].map((v) => (
           <text key={v} x="46" y={164 - v * 1.4} textAnchor="end" fontSize="9" fill="#b9cbe4">{v}</text>
         ))}
       </svg>
       <div className="px-4 pb-2">
-        <label className="text-sm font-bold text-[var(--color-text-primary)]">Try it — controller gain Kp: {gain}</label>
+        <label className="text-sm font-medium text-[var(--color-text-primary)]">Try it — controller gain Kp: {gain}</label>
         <input type="range" min={0} max={100} value={gain} onChange={(e) => setGain(+e.target.value)}
           className="h-11 w-full accent-[#00e5ff]" aria-label="PID gain" />
-        <p className="pb-1 text-sm font-bold text-[var(--color-accent-cyan)]">{note}</p>
+        <p className="pb-1 text-sm font-medium text-[var(--color-accent-cyan)]">{note}</p>
       </div>
       <figcaption className={caption}>
         <b className="text-[var(--color-text-primary)]">In 10 seconds:</b> PID pushes the process value (cyan) to setpoint (green dashed). Too little gain is slow; too much oscillates. Good tuning settles fast and calm.

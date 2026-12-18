@@ -30,7 +30,7 @@ export default function BottomNav() {
             key={t.href}
             href={t.href}
             aria-current={active ? "page" : undefined}
-            className={`relative flex min-h-[56px] flex-col items-center justify-center rounded-2xl text-[11px] font-bold transition-transform active:scale-95 ${
+            className={`relative flex min-h-[56px] flex-col items-center justify-center rounded-2xl text-[11px] font-medium transition-transform active:scale-95 ${
               active ? "text-[var(--color-accent-cyan)]" : "text-[var(--color-text-secondary)]"
             }`}
             style={active ? { background: "rgba(0,229,255,0.12)" } : undefined}

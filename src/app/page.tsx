@@ -42,20 +42,20 @@ export default function HomePage() {
   return (
     <div className="page-enter mx-auto max-w-6xl px-4 pb-16">
       {/* Hero — answer first */}
-      <section className="relative overflow-hidden py-12 sm:py-16">
+      <section className="relative overflow-hidden py-10 sm:py-14">
         <div className="orb orb-blue" style={{ top: "-10%", left: "-12%" }} />
         <div className="orb orb-orange" style={{ top: "30%", right: "-8%" }} />
         <div className="relative">
-          <p className="text-[11px] font-black uppercase tracking-[.16em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
+          <p className="text-[11px] font-semibold uppercase tracking-[.16em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
             Tools · Learn · Portfolio
           </p>
           <h1
-            className="mt-3 max-w-3xl text-[clamp(34px,9vw,56px)] font-black leading-[1.03] text-[var(--color-text-primary)]"
+            className="mt-3 max-w-3xl text-[clamp(34px,9vw,56px)] font-bold leading-[1.06] tracking-[-0.025em] text-[var(--color-text-primary)]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             Field knowledge, <span className="gradient-text">beautifully simple.</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-text-secondary)] sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base font-normal leading-[1.65] text-[var(--color-text-secondary)] sm:text-[17px]">
             Instrumentation Smart Hub gives instrument engineers and technicians 26 free field tools,
             21 clear articles and live simulators — built by Satish Kumar Jaiswal from 15+ years of
             commissioning, startup and maintenance on mega-projects.
@@ -77,7 +77,7 @@ export default function HomePage() {
               <Link
                 key={c.href + c.label}
                 href={c.href}
-                className="flex min-h-[44px] items-center rounded-full border border-[var(--color-border-light)] px-4 text-sm font-bold text-[var(--color-text-primary)] active:scale-95"
+                className="flex min-h-[44px] items-center rounded-full border border-[var(--color-border-light)] px-4 text-sm font-medium text-[var(--color-text-primary)] active:scale-95"
               >
                 {c.label}
               </Link>
@@ -94,10 +94,10 @@ export default function HomePage() {
       {/* Quick tools */}
       <section aria-labelledby="quick-tools">
         <div className="flex items-end justify-between gap-4">
-          <h2 id="quick-tools" className="text-2xl font-black text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+          <h2 id="quick-tools" className="text-2xl font-[650] tracking-[-0.02em] text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
             ⚡ Quick field tools
           </h2>
-          <Link href="/tools" className="flex min-h-[44px] flex-none items-center text-sm font-black text-[var(--color-accent-cyan)]">
+          <Link href="/tools" className="flex min-h-[44px] flex-none items-center text-sm font-semibold text-[var(--color-accent-cyan)]">
             All 26 tools →
           </Link>
         </div>
@@ -106,20 +106,20 @@ export default function HomePage() {
             <Link
               key={t.href}
               href={t.href}
-              className="glass-card min-h-[132px] rounded-3xl p-5 active:scale-[.97]"
+              className="glass-card flex min-h-[132px] flex-col rounded-[20px] p-5 active:scale-[.97]"
               style={{ border: "1px solid var(--color-border)", background: "var(--color-bg-card)" }}
             >
               <span aria-hidden="true" className="text-3xl">{t.icon}</span>
-              <span className="mt-3 block font-black text-[var(--color-text-primary)]">{t.title}</span>
-              <span className="mt-1 block text-sm leading-snug text-[var(--color-text-secondary)]">{t.desc}</span>
+              <span className="mt-3 block font-semibold leading-snug text-[var(--color-text-primary)]">{t.title}</span>
+              <span className="mt-1 block text-sm font-normal leading-[1.6] text-[var(--color-text-secondary)]">{t.desc}</span>
             </Link>
           ))}
         </div>
       </section>
 
       {/* Learn paths */}
-      <section aria-labelledby="learn-paths" className="mt-12">
-        <h2 id="learn-paths" className="text-2xl font-black text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+      <section aria-labelledby="learn-paths" className="mt-10">
+        <h2 id="learn-paths" className="text-2xl font-[650] tracking-[-0.02em] text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
           📚 Learn, step by step
         </h2>
         <div className="mt-4 space-y-3">
@@ -127,12 +127,12 @@ export default function HomePage() {
             <Link
               key={p.href}
               href={p.href}
-              className="flex min-h-[72px] items-center gap-4 rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 active:scale-[.98]"
+              className="flex min-h-[72px] items-center gap-4 rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 active:scale-[.98]"
             >
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-black text-[var(--color-accent-cyan)]">{p.level}</span>
-                <span className="mt-1 block font-black text-[var(--color-text-primary)]">{p.title}</span>
-                <span className="mt-0.5 block text-sm text-[var(--color-text-secondary)]">{p.desc}</span>
+                <span className="block text-sm font-semibold text-[var(--color-accent-cyan)]">{p.level}</span>
+                <span className="mt-1 block font-semibold leading-snug text-[var(--color-text-primary)]">{p.title}</span>
+                <span className="mt-1 block text-sm font-normal leading-[1.6] text-[var(--color-text-secondary)]">{p.desc}</span>
               </span>
               <span aria-hidden="true" className="text-2xl text-[var(--color-accent-cyan)]">›</span>
             </Link>
@@ -141,12 +141,12 @@ export default function HomePage() {
       </section>
 
       {/* Latest articles */}
-      <section aria-labelledby="latest" className="mt-12">
+      <section aria-labelledby="latest" className="mt-10">
         <div className="flex items-end justify-between gap-4">
-          <h2 id="latest" className="text-2xl font-black text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+          <h2 id="latest" className="text-2xl font-[650] tracking-[-0.02em] text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
             Latest articles
           </h2>
-          <Link href="/blog" className="flex min-h-[44px] flex-none items-center text-sm font-black text-[var(--color-accent-cyan)]">
+          <Link href="/blog" className="flex min-h-[44px] flex-none items-center text-sm font-semibold text-[var(--color-accent-cyan)]">
             All blog →
           </Link>
         </div>
@@ -155,13 +155,13 @@ export default function HomePage() {
             <Link
               key={p.slug}
               href={`/blog/${p.slug}`}
-              className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 active:scale-[.98]"
+              className="rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 active:scale-[.98]"
             >
-              <span className="text-[11px] font-black uppercase tracking-[.12em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
+              <span className="text-[11px] font-semibold uppercase tracking-[.12em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
                 {p.category} · {p.date}
               </span>
-              <span className="mt-2 block font-black leading-snug text-[var(--color-text-primary)]">{p.title}</span>
-              <span className="mt-2 block text-sm leading-relaxed text-[var(--color-text-secondary)]">{p.description}</span>
+              <span className="mt-2 block font-semibold leading-snug text-[var(--color-text-primary)]">{p.title}</span>
+              <span className="mt-2 block text-sm font-normal leading-[1.65] text-[var(--color-text-secondary)]">{p.description}</span>
             </Link>
           ))}
         </div>
@@ -170,19 +170,19 @@ export default function HomePage() {
       {/* About Satish teaser */}
       <section
         aria-labelledby="about-satish"
-        className="mt-12 rounded-[26px] border border-[var(--color-border)] p-6 sm:p-8"
-        style={{ background: "linear-gradient(160deg,#172842,#101b30)" }}
+        className="mt-10 rounded-[20px] border border-[var(--color-border)] p-5 sm:p-6"
+        style={{ background: "#111a2c" }}
       >
-        <p className="text-[11px] font-black uppercase tracking-[.16em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
+        <p className="text-[11px] font-semibold uppercase tracking-[.16em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
           About the engineer
         </p>
-        <h2 id="about-satish" className="mt-2 text-3xl font-black text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+        <h2 id="about-satish" className="mt-2 text-3xl font-bold tracking-[-0.02em] text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
           Satish Kumar Jaiswal
         </h2>
-        <p className="mt-2 font-bold text-[var(--color-accent-cyan)]">
+        <p className="mt-2 font-medium leading-[1.6] text-[var(--color-accent-cyan)]">
           ICSS Engineer · Pre-Commissioning · Commissioning &amp; Startup · Maintenance
         </p>
-        <p className="mt-3 max-w-2xl leading-relaxed text-[var(--color-text-secondary)]">
+        <p className="mt-3 max-w-2xl font-normal leading-[1.65] text-[var(--color-text-secondary)]">
           Senior/Lead I&amp;C commissioning and maintenance engineer — NEOM Green Hydrogen, NSRP Refinery
           and ADNOC facilities. Core I&amp;C first; AI dashboards and field apps second.
         </p>
@@ -192,21 +192,21 @@ export default function HomePage() {
             { value: "99.2%", label: "NEOM first-pass" },
             { value: "85+", label: "Team coordinated" },
           ].map((s) => (
-            <div key={s.label} className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-primary)] p-4 text-center">
-              <span className="block text-2xl font-black text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-display)" }}>{s.value}</span>
-              <span className="mt-1 block text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-secondary)]">{s.label}</span>
+            <div key={s.label} className="flex h-full flex-col items-center justify-center rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-primary)] p-5 text-center">
+              <span className="block text-2xl font-bold tabular-nums text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-display)" }}>{s.value}</span>
+              <span className="mt-1 block text-[11px] font-medium uppercase tracking-[.08em] text-[var(--color-text-secondary)]">{s.label}</span>
             </div>
           ))}
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/about" className="flex min-h-[48px] items-center rounded-2xl bg-[var(--color-accent-blue)] px-6 font-black text-black active:scale-95">
+          <Link href="/about" className="flex min-h-[48px] items-center rounded-2xl bg-[var(--color-accent-blue)] px-6 font-semibold text-white active:scale-95">
             See portfolio →
           </Link>
           <a
             href="https://www.linkedin.com/in/jaissatish/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[48px] items-center rounded-2xl border border-[var(--color-border-light)] px-6 font-black text-[var(--color-text-primary)] active:scale-95"
+            className="flex min-h-[48px] items-center rounded-2xl border border-[var(--color-border-light)] px-6 font-semibold text-[var(--color-text-primary)] active:scale-95"
           >
             in LinkedIn ↗
           </a>
@@ -216,13 +216,13 @@ export default function HomePage() {
       {/* Honest stats + roadmap */}
       <section aria-label="Site facts" className="mt-10 grid grid-cols-4 gap-3">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 text-center">
-            <span className="block text-2xl font-black text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>{s.value}</span>
-            <span className="mt-1 block text-[11px] font-bold uppercase tracking-[.08em] text-[var(--color-text-secondary)]">{s.label}</span>
+          <div key={s.label} className="flex h-full flex-col items-center justify-center rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 text-center">
+            <span className="block text-2xl font-[650] tracking-[-0.02em] text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>{s.value}</span>
+            <span className="mt-1 block text-[11px] font-medium uppercase tracking-[.08em] text-[var(--color-text-secondary)]">{s.label}</span>
           </div>
         ))}
       </section>
-      <p className="mt-6 rounded-2xl border border-dashed border-[var(--color-border-light)] px-5 py-4 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+      <p className="mt-6 rounded-[20px] border border-dashed border-[var(--color-border-light)] p-5 text-sm font-normal leading-[1.65] text-[var(--color-text-secondary)]">
         <strong className="text-[var(--color-text-primary)]">Roadmap:</strong> PLC, SCADA and DCS hubs are in
         preparation. They will appear here only when real articles are published — no empty promises.
       </p>
