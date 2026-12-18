@@ -68,6 +68,20 @@ body{font-size:16px;line-height:1.6;background:var(--color-bg-primary);color:var
 /* Batch 1: focus, motion, touch */
 :focus-visible{outline:3px solid var(--color-accent-cyan);outline-offset:2px;border-radius:6px}
 a,button{-webkit-tap-highlight-color:transparent}
+/* Batch 2: live-visual animation (transform/opacity/stroke only) */
+.flow-line{stroke-dasharray:7 6;animation:flowDash 1s linear infinite}
+.flow-line-slow{stroke-dasharray:5 7;animation:flowDash 2.2s linear infinite}
+@keyframes flowDash{to{stroke-dashoffset:-13}}
+.spin-slow{animation:spinSlow 2s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.vib-bar{transform-origin:bottom;animation:vibPulse .7s ease-in-out infinite alternate}
+@keyframes vibPulse{from{opacity:.45}to{opacity:1}}
+.pid-line{stroke-dasharray:520;stroke-dashoffset:520;animation:pidDraw 1.6s ease forwards}
+@keyframes pidDraw{to{stroke-dashoffset:0}}
+.hero-shine{background-size:200% 100%;animation:heroShine 7s ease-in-out infinite}
+@keyframes heroShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+input[type="range"]{touch-action:manipulation}
+a,button{touch-action:manipulation}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .page-enter{animation:none}
