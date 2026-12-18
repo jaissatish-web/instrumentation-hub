@@ -1,2 +1,2 @@
-:HL["/instrumentation-hub/_next/static/chunks/05pcva3geiu9r.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"5pYmuCeGjY4ph-hbV2xRm"}
+:HL["/instrumentation-hub/_next/static/chunks/21b66p7drvbo1.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"XVZql72scDjioedGg7HmM"}
