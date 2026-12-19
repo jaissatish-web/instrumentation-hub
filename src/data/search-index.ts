@@ -68,7 +68,10 @@ export const learnSearchItems: SearchItem[] = [
 
 export const pageSearchItems: SearchItem[] = [
   { title: "All Tools", desc: "26 free field calculators and checklists", href: "/tools", type: "Page", keywords: "tools calculators" },
-  { title: "Learn — Instrumentation Hub", desc: "10 knowledge articles, beginner to expert", href: "/knowledge/instrumentation", type: "Page", keywords: "learn knowledge articles" },
+  { title: "Learn / Study — Smart Instrument Hub", desc: "21 articles in 8 categories, beginner to expert", href: "/knowledge", type: "Page", keywords: "learn study knowledge articles smart instrument hub" },
+  { title: "Measurement", desc: "Pressure, temperature, flow and level articles", href: "/knowledge#measurement", type: "Page", keywords: "measurement pressure temperature flow level" },
+  { title: "Control Systems", desc: "Loops, PID, DCS and safety logic articles", href: "/knowledge#control", type: "Page", keywords: "control pid dcs safety loops" },
+  { title: "Commissioning & Maintenance", desc: "Loop checks, FAT/SAT, records and field proof", href: "/knowledge#commissioning", type: "Page", keywords: "commissioning maintenance fat sat loop check punch" },
   { title: "Blog", desc: "Practical field articles with worked examples", href: "/blog", type: "Page", keywords: "blog articles" },
   { title: "About Satish Kumar Jaiswal", desc: "Senior/Lead I&C commissioning and maintenance engineer, 15+ years", href: "/about", type: "Page", keywords: "satish portfolio about icss commissioning maintenance" },
 ];

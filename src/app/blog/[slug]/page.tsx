@@ -15,10 +15,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: post.title,
     description: post.description,
     openGraph: {
-      title: `${post.title} – Instrumentation Hub`,
+      title: `${post.title} – Smart Instrument Hub`,
       description: post.description,
       type: "article",
-      siteName: "Instrumentation Hub",
+      siteName: "Smart Instrument Hub",
     },
   };
 }

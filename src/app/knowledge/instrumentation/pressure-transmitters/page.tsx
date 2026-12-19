@@ -929,7 +929,7 @@ export default function PressureTransmittersPage() {
         },
         publisher: {
           "@type": "Organization",
-          name: "Instrumentation Hub",
+          name: "Smart Instrument Hub",
           logo: {
             "@type": "ImageObject",
             url: "https://ihub-eta.vercel.app/favicon.ico",
@@ -995,7 +995,7 @@ export default function PressureTransmittersPage() {
         sources={undefined}
         backLink={{
           href: "/knowledge/instrumentation",
-          label: "Back to Instrumentation Hub",
+          label: "Back to Smart Instrument Hub",
         }}
         documentVersion="Document Version 2.0 | Based on manufacturer documentation and field experience from NEOM Green Hydrogen, NSRP Vietnam, ADNOC UAE projects"
         footerNote={undefined}

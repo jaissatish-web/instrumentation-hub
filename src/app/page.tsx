@@ -33,7 +33,7 @@ const paths = [
 const stats = [
   { value: "26", label: "Free tools" },
   { value: "21", label: "Articles" },
-  { value: "1", label: "Live hub" },
+  { value: "8", label: "Learn categories" },
   { value: "15+", label: "Years field" },
 ];
 
@@ -47,7 +47,7 @@ export default function HomePage() {
         <div className="orb orb-orange" style={{ top: "30%", right: "-8%" }} />
         <div className="relative">
           <p className="text-[11px] font-semibold uppercase tracking-[.16em] text-[var(--color-accent-cyan)]" style={{ fontFamily: "var(--font-mono)" }}>
-            Tools · Learn · Portfolio
+            Smart Instrument Hub · Measure. Control. Commission.
           </p>
           <h1
             className="mt-3 max-w-3xl text-[clamp(34px,9vw,56px)] font-bold leading-[1.06] tracking-[-0.025em] text-[var(--color-text-primary)]"
@@ -56,7 +56,7 @@ export default function HomePage() {
             Field knowledge, <span className="gradient-text">beautifully simple.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base font-normal leading-[1.65] text-[var(--color-text-secondary)] sm:text-[17px]">
-            Instrumentation Smart Hub gives instrument engineers and technicians 26 free field tools,
+            Smart Instrument Hub gives instrument engineers and technicians 26 free field tools,
             21 clear articles and live simulators — built by Satish Kumar Jaiswal from 15+ years of
             commissioning, startup and maintenance on mega-projects.
           </p>
@@ -213,6 +213,43 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      {/* Organisation — clear areas, max 3 taps to anything */}
+      <section aria-labelledby="areas" className="mt-10">
+        <h2 id="areas" className="text-2xl font-[650] tracking-[-0.02em] text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+          Everything, organised
+        </h2>
+        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
+          {[
+            { icon: "🧰", title: "Tools (Apps)", desc: "26 free calculators, simulators and checklists, grouped by job.", href: "/tools" },
+            { icon: "📏", title: "Measurement", desc: "Pressure, temperature, flow and level — how each one really works.", href: "/knowledge#measurement" },
+            { icon: "🎛️", title: "Control Systems", desc: "Loops, PID, DCS and safety logic, in simple words.", href: "/knowledge#control" },
+            { icon: "✅", title: "Commissioning & Maintenance", desc: "Loop checks, FAT/SAT and records — Satish's field speciality.", href: "/knowledge#commissioning" },
+            { icon: "📚", title: "Learn / Study", desc: "21 real articles in 8 categories, beginner to expert.", href: "/knowledge" },
+            { icon: "👤", title: "Portfolio", desc: "15+ years, 67k+ loops, NEOM and refinery proof.", href: "/about" },
+          ].map((a) => (
+            <Link key={a.title} href={a.href} className="flex min-h-[132px] flex-col rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 active:scale-[.97]">
+              <span aria-hidden="true" className="text-3xl">{a.icon}</span>
+              <span className="mt-3 block font-semibold leading-snug text-[var(--color-text-primary)]">{a.title}</span>
+              <span className="mt-1 block text-sm font-normal leading-[1.6] text-[var(--color-text-secondary)]">{a.desc}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Ask Satish */}
+      <section aria-labelledby="ask" className="mt-10 rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 sm:p-6">
+        <h2 id="ask" className="text-xl font-[650] tracking-[-0.02em] text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+          Stuck in the field? Ask Satish.
+        </h2>
+        <p className="mt-2 max-w-2xl font-normal leading-[1.65] text-[var(--color-text-secondary)]">
+          Suggest a tool, request a topic, or ask a commissioning question. Message on LinkedIn — no fake form, no sign-up.
+        </p>
+        <a href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-[48px] items-center rounded-2xl bg-[var(--color-accent-blue)] px-6 font-semibold text-white active:scale-95">
+          Ask Satish / Suggest a tool ↗
+        </a>
+      </section>
+
       {/* Honest stats + roadmap */}
       <section aria-label="Site facts" className="mt-10 grid grid-cols-4 gap-3">
         {stats.map((s) => (
@@ -223,8 +260,8 @@ export default function HomePage() {
         ))}
       </section>
       <p className="mt-6 rounded-[20px] border border-dashed border-[var(--color-border-light)] p-5 text-sm font-normal leading-[1.65] text-[var(--color-text-secondary)]">
-        <strong className="text-[var(--color-text-primary)]">Roadmap:</strong> PLC, SCADA and DCS hubs are in
-        preparation. They will appear here only when real articles are published — no empty promises.
+        <strong className="text-[var(--color-text-primary)]">Roadmap:</strong> tool pages with simulators,
+        more commissioning articles, then an installable offline app. Each step appears only when it is real — no empty promises.
       </p>
     </div>
   );

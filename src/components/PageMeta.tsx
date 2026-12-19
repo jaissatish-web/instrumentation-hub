@@ -21,7 +21,7 @@ export default function PageMeta({
   author = "Satish Kumar Jaiswal",
   keywords = "instrumentation, industrial automation, pressure measurement",
 }: PageMetaProps) {
-  const fullTitle = `${title} – Instrumentation Hub`;
+  const fullTitle = `${title} – Smart Instrument Hub`;
 
   useEffect(() => {
     // Title

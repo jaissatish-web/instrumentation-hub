@@ -5,11 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const navLinks = [
-  { href: "/", label: "Home" },
   { href: "/tools", label: "Tools" },
+  { href: "/knowledge#measurement", label: "Measurement" },
+  { href: "/knowledge#control", label: "Control" },
+  { href: "/knowledge#commissioning", label: "Commissioning" },
   { href: "/knowledge", label: "Learn" },
-  { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About Satish" },
+  { href: "/about", label: "Satish" },
 ];
 
 export default function Navbar() {
@@ -24,7 +25,7 @@ export default function Navbar() {
   }, []);
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    pathname.startsWith(href.split("#")[0]) && !href.includes("#");
 
   return (
     <header
@@ -37,19 +38,19 @@ export default function Navbar() {
       }}
     >
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex min-h-[48px] items-center gap-3" aria-label="Instrumentation Smart Hub home">
+        <Link href="/" className="flex min-h-[48px] items-center gap-3" aria-label="Smart Instrument Hub home">
           <span
             className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-semibold"
             style={{ background: "#16223a", border: "1px solid rgba(148,163,184,.28)", color: "#5b9bff", fontFamily: "var(--font-mono)" }}
           >
-            IH
+            SI
           </span>
           <span>
             <span className="block text-sm font-semibold leading-tight text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
-              Instrumentation Smart Hub
+              Smart Instrument Hub
             </span>
             <span className="block text-[11px] font-semibold uppercase tracking-[.12em] text-[var(--color-text-secondary)]" style={{ fontFamily: "var(--font-mono)" }}>
-              Tools · Learn · Portfolio
+              Measure · Control · Commission
             </span>
           </span>
         </Link>
