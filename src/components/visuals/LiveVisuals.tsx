@@ -102,7 +102,7 @@ export function ClosedLoopVisual({ compact = false }: { compact?: boolean }) {
   );
   return (
     <figure className={frame} aria-label="Animated closed control loop from transmitter to DCS and control valve">
-      <svg viewBox="0 0 360 356" className="block w-full" role="img">
+      <svg viewBox="0 0 360 412" className="block w-full" role="img">
         {/* Row 1: tank -> transmitter */}
         <rect x="16" y="20" width="88" height="104" rx="12" fill="#0e1626" stroke="#3b82f6" strokeWidth="2" />
         <rect x="20" y={120 - pv * 0.92} width="80" height={pv * 0.92} rx="8" fill="#0ea5e9" opacity=".8" style={{ transition: "all .4s ease" }} />
@@ -121,19 +121,45 @@ export function ClosedLoopVisual({ compact = false }: { compact?: boolean }) {
         {box(136, 150, "MARSH", "Marshalling", "#c86bff")}
         <path d="M136 177 H112" stroke="#00e5ff" strokeWidth="3" className="flow-line" />
         {box(16, 150, "DCS", "Control room", "#00e676")}
-        {/* Row 3: DCS output down to valve */}
-        <path d="M62 204 V262 H128" stroke="#ffb020" strokeWidth="3" fill="none" className="flow-line" />
-        <text x="62" y="240" textAnchor="middle" {...SUB} fill="#ffb020">output</text>
-        {/* recognisable valve: dome actuator, stem, body, flanges */}
-        <path d="M128 262 a34 22 0 0 1 68 0 z" fill="#ff6b35" stroke="#ffb020" strokeWidth="2" />
-        <line x1="162" y1="262" x2="162" y2={292 - pv * 0.12} stroke="#e6edf7" strokeWidth="5" style={{ transition: "all .4s ease" }} />
-        <rect x="122" y="292" width="80" height="34" rx="8" fill="#0e1626" stroke="#ff6b35" strokeWidth="2" />
-        <rect x="108" y="300" width="14" height="18" fill="#5b7aa6" />
-        <rect x="202" y="300" width="14" height="18" fill="#5b7aa6" />
-        <path d="M108 309 H216" stroke={pv === 0 ? "#5b7aa6" : "#00e676"} strokeWidth="4" className={pv === 0 ? "" : "flow-line"} />
-        <text x="262" y="282" {...LBL} fill="#ff6b35">Control valve</text>
-        <text x="262" y="302" {...SUB} fill="#9fb0c6">opens {pv}% to</text>
-        <text x="262" y="318" {...SUB} fill="#9fb0c6">hold the level</text>
+        {/* Row 3: DCS output (amber) down to positioner, then big recognisable control valve */}
+        <path d="M48 204 V286" stroke="#ffb020" strokeWidth="3" fill="none" className="flow-line" />
+        <text x="48" y="232" textAnchor="middle" {...SUB} fill="#ffb020">DCS output</text>
+        {/* positioner box on the side of the valve */}
+        <rect x="12" y="286" width="72" height="46" rx="10" fill="#0e1626" stroke="#ffb020" strokeWidth="2" />
+        <text x="48" y="306" textAnchor="middle" {...LBL} fill="#ffb020">Positioner</text>
+        <text x="48" y="322" textAnchor="middle" {...SUB} fill="#9fb0c6">{ma.toFixed(1)} mA</text>
+        {/* air tube: positioner -> actuator dome */}
+        <path d="M84 300 H112 V262" stroke="#38bdf8" strokeWidth="2.5" fill="none" className="flow-line-slow" />
+        {/* process pipe through the valve, flow left -> right */}
+        <path d="M96 360 H330" stroke="#5b7aa6" strokeWidth="14" strokeLinecap="round" />
+        <path d="M100 360 H326" stroke={pv === 0 ? "#334155" : "#00e676"} strokeWidth="5" className={pv === 0 ? "" : "flow-line"} />
+        <path d="M312 352 l14 8 -14 8 z" fill={pv === 0 ? "#5b7aa6" : "#00e676"} />
+        {/* inlet / outlet flanges with bolt dots */}
+        {[128, 268].map((fx) => (
+          <g key={fx}>
+            <rect x={fx} y="338" width="14" height="44" rx="3" fill="#94a3b8" stroke="#64748b" strokeWidth="1.5" />
+            {[346, 360, 374].map((by) => <circle key={by} cx={fx + 7} cy={by} r="2.4" fill="#0b1220" />)}
+          </g>
+        ))}
+        {/* globe valve body: round body, seat, plug lifting with opening */}
+        <ellipse cx="205" cy="360" rx="46" ry="34" fill="#1e293b" stroke="#ff6b35" strokeWidth="3" />
+        <path d="M178 372 h54 l-8 10 h-38 z" fill="#64748b" />
+        <g style={{ transform: `translateY(${-pv * 0.16}px)`, transition: "transform .4s ease" }}>
+          <path d="M188 356 h34 l-6 14 h-22 z" fill="#ffb020" stroke="#ff6b35" strokeWidth="2" />
+        </g>
+        {pv > 0 && <rect x="192" y={368 - pv * 0.16} width="26" height={pv * 0.16} fill="#00e676" opacity=".85" style={{ transition: "all .4s ease" }} />}
+        {/* bonnet + yoke arms */}
+        <path d="M192 330 h26 l4 14 h-34 z" fill="#94a3b8" stroke="#64748b" strokeWidth="1.5" />
+        <path d="M176 330 V286 M234 330 V286" stroke="#94a3b8" strokeWidth="7" strokeLinecap="round" />
+        {/* stem moves up as valve opens */}
+        <line x1="205" y1="286" x2="205" y2={348 - pv * 0.16} stroke="#e6edf7" strokeWidth="6" strokeLinecap="round" style={{ transition: "all .4s ease" }} />
+        {/* diaphragm actuator: big dome with rim + bolts */}
+        <path d="M150 286 a55 34 0 0 1 110 0 z" fill="#ff6b35" stroke="#ffb020" strokeWidth="2.5" />
+        <rect x="146" y="284" width="118" height="10" rx="5" fill="#c2410c" stroke="#ffb020" strokeWidth="1.5" />
+        {[162, 186, 205, 224, 248].map((bx) => <circle key={bx} cx={bx} cy="289" r="2.6" fill="#0b1220" />)}
+        <text x="205" y="272" textAnchor="middle" {...LBL} fill="#ffffff">Actuator</text>
+        {/* label in clear space below the pipe */}
+        <text x="205" y="404" textAnchor="middle" {...LBL} fill="#ff6b35">Control valve — opens {pv}% to hold the level</text>
       </svg>
       <Tiles items={[
         { value: `${pv}%`, label: "Tank level", color: "#38bdf8" },
