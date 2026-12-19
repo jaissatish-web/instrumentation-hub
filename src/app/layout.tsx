@@ -10,15 +10,15 @@ const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Instrumentation Smart Hub — Tools, Learn, Portfolio", template: "%s – Instrumentation Smart Hub" },
+  title: { default: "Smart Instrument Hub — Measure. Control. Commission.", template: "%s – Smart Instrument Hub" },
   description:
-    "Free instrumentation field tools and clear learning by Satish Kumar Jaiswal, Senior/Lead I&C commissioning and maintenance engineer with 15+ years in GCC and Asia: 26 calculators, 21 articles, live simulators.",
+    "Smart Instrument Hub — Measure. Control. Commission. Free instrumentation field tools and clear learning by Satish Kumar Jaiswal, Senior/Lead I&C commissioning and maintenance engineer with 15+ years in GCC and Asia: 26 calculators, 21 articles, live simulators.",
   keywords: ["instrumentation", "4-20 mA", "calibration", "loop check", "ICSS", "commissioning", "DCS", "SIS", "I&C"],
   openGraph: {
-    title: "Instrumentation Smart Hub",
-    description: "26 free field tools, 21 clear articles and live instrument simulators — built by a working I&C engineer.",
+    title: "Smart Instrument Hub",
+    description: "Measure. Control. Commission. 26 free field tools, 21 clear articles and live instrument simulators — built by a working I&C engineer.",
     type: "website",
-    siteName: "Instrumentation Smart Hub",
+    siteName: "Smart Instrument Hub",
   },
   robots: { index: true, follow: true },
 };

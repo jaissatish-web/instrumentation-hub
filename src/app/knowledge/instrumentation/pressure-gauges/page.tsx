@@ -696,7 +696,7 @@ export default function PressureGaugesPage() {
         "description": seo.description,
         "image": "https://ihub-eta.vercel.app/pressure-gauge-diagram.png",
         "author": { "@type": "Person", "name": "Satish Kumar Jaiswal", "jobTitle": "Lead I&C Commissioning Engineer" },
-        "publisher": { "@type": "Organization", "name": "Instrumentation Hub", "logo": { "@type": "ImageObject", "url": "https://ihub-eta.vercel.app/favicon.ico" } },
+        "publisher": { "@type": "Organization", "name": "Smart Instrument Hub", "logo": { "@type": "ImageObject", "url": "https://ihub-eta.vercel.app/favicon.ico" } },
         "datePublished": "2025-01-15",
         "dateModified": "2025-01-15",
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ihub-eta.vercel.app/knowledge/instrumentation/pressure-gauges" },
@@ -725,7 +725,7 @@ export default function PressureGaugesPage() {
         metaTags={meta.metaTags}
         sections={sections}
         sources={sources}
-        backLink={{ href: "/knowledge/instrumentation", label: "Back to Instrumentation Hub" }}
+        backLink={{ href: "/knowledge/instrumentation", label: "Back to Smart Instrument Hub" }}
         documentVersion="Document Version 2.0 | Rewritten with expanded educational depth | Based on EN 837, ASME B40.100, API RP 551, NACE MR0175, and field experience from NEOM Green Hydrogen, NSRP Vietnam, ADNOC UAE projects"
         footerNote={undefined}
       />

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const groups = [
   {
-    title: "Tools",
+    title: "Tools (Apps)",
     links: [
       { href: "/tools", label: "All 26 tools" },
       { href: "/tools#ma", label: "4–20 mA Signal" },
@@ -12,19 +12,28 @@ const groups = [
     ],
   },
   {
-    title: "Learn",
+    title: "Measurement & Control",
     links: [
-      { href: "/knowledge/instrumentation", label: "Instrumentation hub" },
-      { href: "/knowledge", label: "Learn home" },
-      { href: "/blog", label: "Blog" },
-      { href: "/blog/signal-scaling-guide", label: "4–20 mA scaling" },
-      { href: "/blog/5-point-transmitter-calibration", label: "5-point calibration" },
+      { href: "/knowledge#measurement", label: "Measurement" },
+      { href: "/knowledge#control", label: "Control Systems" },
+      { href: "/knowledge", label: "Learn / Study" },
+      { href: "/blog", label: "Field articles" },
+    ],
+  },
+  {
+    title: "Commissioning",
+    links: [
+      { href: "/knowledge#commissioning", label: "Commissioning & Maintenance" },
+      { href: "/tools#cl", label: "Loop Checklist" },
+      { href: "/tools#fatsat", label: "FAT / SAT" },
+      { href: "/tools#punch", label: "Punch List" },
     ],
   },
   {
     title: "Satish",
     links: [
-      { href: "/about", label: "About Satish" },
+      { href: "/about", label: "Portfolio" },
+      { href: "https://www.linkedin.com/in/jaissatish/", label: "Ask Satish / Suggest a tool", external: true },
       { href: "https://www.linkedin.com/in/jaissatish/", label: "LinkedIn", external: true },
       { href: "https://github.com/jaissatish-web/instrumentation-hub", label: "GitHub repo", external: true },
     ],
@@ -35,24 +44,24 @@ export default function Footer() {
   return (
     <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg-primary)] pb-28 md:pb-0">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
           <div className="col-span-2 md:col-span-1">
             <div className="mb-4 flex items-center gap-3">
               <span
                 className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-semibold"
                 style={{ background: "#16223a", border: "1px solid rgba(148,163,184,.28)", color: "#5b9bff", fontFamily: "var(--font-mono)" }}
               >
-                IH
+                SI
               </span>
               <span className="text-sm font-semibold text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
-                Instrumentation Smart Hub
+                Smart Instrument Hub
               </span>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-[var(--color-text-secondary)]">
-              Free field tools and clear instrumentation learning, built by a working I&amp;C engineer.
+              Measure. Control. Commission. Free field tools and clear learning, built by a working I&amp;C engineer.
             </p>
             <p className="mt-3 text-sm font-medium text-[var(--color-text-primary)]">
-              26 tools · 21 articles · 1 live hub · 15+ years field experience
+              26 tools · 21 articles · 8 learn categories · 15+ years field experience
             </p>
           </div>
           {groups.map((g) => (

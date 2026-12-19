@@ -22,35 +22,44 @@ import {
 
 // ─── TOOL DEFINITIONS ─────────────────────────────────────
 const TOOLS = [
-  { id: "ma",    icon: "〰", name: "4-20 mA Signal",       desc: "Convert percentage ↔ milliamp bidirectionally" },
-  { id: "pv",    icon: "📊", name: "PV Calculator",        desc: "mA → Engineering Units using LRV/URV span" },
-  { id: "dp",    icon: "〜", name: "DP Flow Calculator",   desc: "Flow from DP using square-root extraction" },
-  { id: "rtd",   icon: "📟", name: "RTD Pt100",            desc: "Resistance ↔ Temperature per IEC 60751" },
-  { id: "tc",    icon: "🔥", name: "Thermocouple mV",      desc: "Type K mV output from temperature" },
-  { id: "cv",    icon: "⚙",  name: "Valve Cv / Kv",        desc: "Liquid service flow coefficient per ISA-75.01" },
-  { id: "ohm",   icon: "⚡", name: "Ohm's Law",            desc: "Solve V, I, R, Power from any two values" },
-  { id: "unit",  icon: "↔",  name: "Unit Converter",       desc: "Pressure · Temp · Flow · Length · Mass" },
-  { id: "cable", icon: "🔌", name: "Cable Sizing",         desc: "Voltage drop for instrument copper cable" },
-  { id: "cl",    icon: "✅", name: "Loop Checklist",        desc: "Pre-commissioning checklist with progress tracking" },
-  { id: "pg",    icon: "📏", name: "Pressure Gauge Sim",   desc: "Interactive Bourdon tube pressure gauge simulation" },
-  { id: "2oo3",  icon: "🛡️", name: "2oo3 Voting",          desc: "Two-out-of-three safety voting logic" },
-  { id: "calerr", icon: "🎯", name: "Calibration Error",   desc: "Error vs % of span with tolerance check" },
-  { id: "ce",    icon: "🧩", name: "Cause & Effect",       desc: "C&E matrix verification checklist" },
-  { id: "fatsat", icon: "🧪", name: "FAT / SAT",           desc: "Factory & site acceptance test checklist" },
-  { id: "hart",  icon: "📡", name: "HART Commands",        desc: "Universal command reference table" },
-  { id: "hydro", icon: "🛢️", name: "Hydrostatic Level",    desc: "Level from hydrostatic pressure" },
-  { id: "io",    icon: "🔌", name: "I/O Spares",           desc: "DCS/PLC module count with spare policy" },
-  { id: "isa",   icon: "🏷️", name: "ISA Tag Builder",      desc: "Simplified ISA 5.1-style instrument tags" },
-  { id: "loopv", icon: "⚡", name: "Loop Voltage",         desc: "Voltage budget for transmitter loops" },
-  { id: "mafault", icon: "🔍", name: "mA Fault Finder",    desc: "NAMUR NE43-style signal band diagnosis" },
-  { id: "pid",   icon: "🎛️", name: "PID Simulator",        desc: "First-order process teaching simulation" },
-  { id: "pcal",  icon: "🧮", name: "Pressure Calibrator",  desc: "5-point calibration test points" },
-  { id: "punch", icon: "📋", name: "Punch List",           desc: "Track punch items during walkdown" },
-  { id: "rtct",  icon: "📟", name: "RTD & TC Reference",   desc: "Pt100 / Type K·J·T tables & values" },
-  { id: "wetleg", icon: "🌊", name: "Wet / Dry Leg",       desc: "DP level with reference-leg offset" },
+  { id: "ma", cat: "Signal & Loop",    icon: "〰", name: "4-20 mA Signal",       desc: "Convert percentage ↔ milliamp bidirectionally" },
+  { id: "pv", cat: "Signal & Loop",    icon: "📊", name: "PV Calculator",        desc: "mA → Engineering Units using LRV/URV span" },
+  { id: "dp", cat: "Flow & Level",    icon: "〜", name: "DP Flow Calculator",   desc: "Flow from DP using square-root extraction" },
+  { id: "rtd", cat: "Temperature",   icon: "📟", name: "RTD Pt100",            desc: "Resistance ↔ Temperature per IEC 60751" },
+  { id: "tc", cat: "Temperature",    icon: "🔥", name: "Thermocouple mV",      desc: "Type K mV output from temperature" },
+  { id: "cv", cat: "Flow & Level",    icon: "⚙",  name: "Valve Cv / Kv",        desc: "Liquid service flow coefficient per ISA-75.01" },
+  { id: "ohm", cat: "Electrical",   icon: "⚡", name: "Ohm's Law",            desc: "Solve V, I, R, Power from any two values" },
+  { id: "unit", cat: "Electrical",  icon: "↔",  name: "Unit Converter",       desc: "Pressure · Temp · Flow · Length · Mass" },
+  { id: "cable", cat: "Electrical", icon: "🔌", name: "Cable Sizing",         desc: "Voltage drop for instrument copper cable" },
+  { id: "cl", cat: "Commissioning",    icon: "✅", name: "Loop Checklist",        desc: "Pre-commissioning checklist with progress tracking" },
+  { id: "pg", cat: "Calibration",    icon: "📏", name: "Pressure Gauge Sim",   desc: "Interactive Bourdon tube pressure gauge simulation" },
+  { id: "2oo3", cat: "Safety & Logic",  icon: "🛡️", name: "2oo3 Voting",          desc: "Two-out-of-three safety voting logic" },
+  { id: "calerr", cat: "Calibration", icon: "🎯", name: "Calibration Error",   desc: "Error vs % of span with tolerance check" },
+  { id: "ce", cat: "Safety & Logic",    icon: "🧩", name: "Cause & Effect",       desc: "C&E matrix verification checklist" },
+  { id: "fatsat", cat: "Commissioning", icon: "🧪", name: "FAT / SAT",           desc: "Factory & site acceptance test checklist" },
+  { id: "hart", cat: "Signal & Loop",  icon: "📡", name: "HART Commands",        desc: "Universal command reference table" },
+  { id: "hydro", cat: "Flow & Level", icon: "🛢️", name: "Hydrostatic Level",    desc: "Level from hydrostatic pressure" },
+  { id: "io", cat: "Commissioning",    icon: "🔌", name: "I/O Spares",           desc: "DCS/PLC module count with spare policy" },
+  { id: "isa", cat: "Commissioning",   icon: "🏷️", name: "ISA Tag Builder",      desc: "Simplified ISA 5.1-style instrument tags" },
+  { id: "loopv", cat: "Signal & Loop", icon: "⚡", name: "Loop Voltage",         desc: "Voltage budget for transmitter loops" },
+  { id: "mafault", cat: "Signal & Loop", icon: "🔍", name: "mA Fault Finder",    desc: "NAMUR NE43-style signal band diagnosis" },
+  { id: "pid", cat: "Safety & Logic",   icon: "🎛️", name: "PID Simulator",        desc: "First-order process teaching simulation" },
+  { id: "pcal", cat: "Calibration",  icon: "🧮", name: "Pressure Calibrator",  desc: "5-point calibration test points" },
+  { id: "punch", cat: "Commissioning", icon: "📋", name: "Punch List",           desc: "Track punch items during walkdown" },
+  { id: "rtct", cat: "Temperature",  icon: "📟", name: "RTD & TC Reference",   desc: "Pt100 / Type K·J·T tables & values" },
+  { id: "wetleg", cat: "Flow & Level", icon: "🌊", name: "Wet / Dry Leg",       desc: "DP level with reference-leg offset" },
 ];
+const CATEGORIES = ["All", "Signal & Loop", "Calibration", "Flow & Level", "Temperature", "Electrical", "Safety & Logic", "Commissioning"];
+
 export default function ToolsPage() {
   const [active, setActive] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [cat, setCat] = useState("All");
+  const visible = TOOLS.filter(
+    (t) =>
+      (cat === "All" || t.cat === cat) &&
+      (t.name + " " + t.desc + " " + t.cat).toLowerCase().includes(query.trim().toLowerCase())
+  );
 
   // Hash-based deep linking: /tools#ma opens the 4-20 mA tool
   useEffect(() => {
@@ -68,31 +77,81 @@ export default function ToolsPage() {
       <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--color-accent-blue)]/20 bg-[var(--color-accent-blue)]/5 mb-4">
-            <span className="text-[9px] font-semibold uppercase tracking-[.12em] text-[var(--color-accent-blue)]" style={{fontFamily: "var(--font-mono)"}}>Engineering Calculators</span>
+            <span className="text-[9px] font-semibold uppercase tracking-[.12em] text-[var(--color-accent-blue)]" style={{fontFamily: "var(--font-mono)"}}>Smart Instrument Hub · Tools (Apps)</span>
           </div>
-          <h1 className="text-5xl sm:text-6xl font-black text-[var(--color-text-primary)] mb-4" style={{fontFamily: "var(--font-display)"}}>
-            Tools <span className="gradient-blue">Suite</span>
+          <h1 className="text-4xl sm:text-5xl font-[650] tracking-[-0.02em] text-[var(--color-text-primary)] mb-4" style={{fontFamily: "var(--font-display)"}}>
+            Tools for everyday instrument work
           </h1>
-          <p className="text-lg text-[var(--color-text-secondary)] max-w-2xl">
-            Precision-built calculators for I&C engineers. Built by a field engineer who needed them on site.
+          <p className="text-base sm:text-lg font-normal leading-[1.65] text-[var(--color-text-secondary)] max-w-2xl">
+            26 free calculators, simulators and checklists in 7 groups — commissioning tools first-class,
+            because that is where Satish works. Tap a tool, use it, done.
           </p>
         </div>
 
         {!active ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {TOOLS.map((t) => (
-              <button
-                              key={t.id}
-                              onClick={() => selectTool(t.id)}
-                className="glass-card rounded-xl p-6 text-left cursor-pointer transition-all duration-300 hover:translate-y-[-4px]"
-                style={{border: "1px solid var(--color-border)", background: "var(--color-bg-card)"}}
-              >
-                <div className="text-3xl mb-3">{t.icon}</div>
-                <div className="text-sm font-bold text-[var(--color-text-primary)] mb-2" style={{fontFamily: "var(--font-display)"}}>{t.name}</div>
-                <div className="text-xs text-[var(--color-text-muted)] leading-relaxed">{t.desc}</div>
-                <div className="mt-3 text-[10px] font-semibold uppercase tracking-[.1em] text-[var(--color-accent-blue)]" style={{fontFamily: "var(--font-mono)"}}>Open &rarr;</div>
-              </button>
-            ))}
+          <div>
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search 26 tools — try mA, DP, valve…"
+              aria-label="Search tools"
+              className="min-h-[56px] w-full rounded-2xl border border-[var(--color-border-light)] bg-[var(--color-bg-card)] px-5 text-base text-[var(--color-text-primary)] outline-none"
+            />
+            <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Tool categories">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c}
+                  onClick={() => setCat(c)}
+                  aria-pressed={cat === c}
+                  className={`flex min-h-[44px] items-center rounded-full border px-4 text-sm font-medium active:scale-95 ${
+                    cat === c
+                      ? "border-transparent bg-[var(--color-accent-blue)] text-white"
+                      : "border-[var(--color-border-light)] text-[var(--color-text-secondary)]"
+                  }`}
+                >
+                  {c}{c !== "All" ? ` (${TOOLS.filter((t) => t.cat === c).length})` : ` (${TOOLS.length})`}
+                </button>
+              ))}
+            </div>
+            {visible.length === 0 ? (
+              <p className="mt-8 rounded-[20px] border border-dashed border-[var(--color-border-light)] p-5 text-[var(--color-text-secondary)]">
+                No tool found — try mA, DP or valve, or{" "}
+                <a className="font-semibold text-[var(--color-accent-cyan)]" href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noopener noreferrer">
+                  suggest this tool to Satish ↗
+                </a>
+              </p>
+            ) : (
+              CATEGORIES.slice(1)
+                .filter((c) => visible.some((t) => t.cat === c))
+                .map((c) => (
+                  <section key={c} aria-labelledby={`cat-${c}`} className="mt-10">
+                    <h2 id={`cat-${c}`} className="text-xl font-[650] tracking-[-0.02em] text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-display)" }}>
+                      {c} <span className="text-sm font-medium text-[var(--color-text-secondary)]">· {visible.filter((t) => t.cat === c).length} tools</span>
+                    </h2>
+                    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                      {visible.filter((t) => t.cat === c).map((t) => (
+                        <button
+                          key={t.id}
+                          onClick={() => selectTool(t.id)}
+                          className="glass-card flex min-h-[132px] flex-col rounded-[20px] p-5 text-left active:scale-[.97]"
+                          style={{ border: "1px solid var(--color-border)", background: "var(--color-bg-card)" }}
+                        >
+                          <span aria-hidden="true" className="text-3xl">{t.icon}</span>
+                          <span className="mt-3 block text-sm font-semibold leading-snug text-[var(--color-text-primary)]">{t.name}</span>
+                          <span className="mt-1 block text-sm font-normal leading-[1.6] text-[var(--color-text-secondary)]">{t.desc}</span>
+                          <span className="mt-auto pt-3 text-[11px] font-semibold uppercase tracking-[.1em] text-[var(--color-accent-cyan)]">Open →</span>
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                ))
+            )}
+            <p className="mt-10 rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 font-normal leading-[1.65] text-[var(--color-text-secondary)]">
+              Missing a tool you need on site?{" "}
+              <a className="font-semibold text-[var(--color-accent-cyan)]" href="https://www.linkedin.com/in/jaissatish/" target="_blank" rel="noopener noreferrer">
+                Suggest a tool to Satish on LinkedIn ↗
+              </a>
+            </p>
           </div>
         ) : (
           <div>

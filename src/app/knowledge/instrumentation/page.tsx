@@ -129,7 +129,7 @@ function FeaturedArticleCard({ topic }: { topic: typeof featuredTopics[0] }) {
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Instrumentation Hub",
+          "name": "Smart Instrument Hub",
           "logo": { "@type": "ImageObject", "url": "https://ihub-eta.vercel.app/favicon.ico" },
         },
         "datePublished": "2025-01-15",

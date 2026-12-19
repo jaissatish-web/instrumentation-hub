@@ -90,7 +90,7 @@ export default function HeroSection() {
         {/* Live Dashboard */}
         <div className="anim-el grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
           {[
-            { val: "1", label: "Live Hub", sub: "Instrumentation" },
+            { val: "8", label: "Learn Categories", sub: "21 articles" },
             { val: "21", label: "Articles", sub: "Blog + knowledge" },
             { val: "26", label: "Engineering Tools", sub: "Interactive calculators" },
             { val: "15+", label: "Years Experience", sub: "GCC & Asia" },

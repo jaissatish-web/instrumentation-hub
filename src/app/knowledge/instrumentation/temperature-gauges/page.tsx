@@ -380,7 +380,7 @@ export default function TemperatureGaugesPage() {
         "description": seo.description,
         "image": "https://ihub-eta.vercel.app/bimetallic-thermometer-diagram.svg",
         "author": { "@type": "Person", "name": "Satish Kumar Jaiswal", "jobTitle": "Lead I&C Commissioning Engineer" },
-        "publisher": { "@type": "Organization", "name": "Instrumentation Hub", "logo": { "@type": "ImageObject", "url": "https://ihub-eta.vercel.app/favicon.ico" } },
+        "publisher": { "@type": "Organization", "name": "Smart Instrument Hub", "logo": { "@type": "ImageObject", "url": "https://ihub-eta.vercel.app/favicon.ico" } },
         "datePublished": "2025-01-15",
         "dateModified": "2025-01-15",
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ihub-eta.vercel.app/knowledge/instrumentation/temperature-gauges" },
@@ -409,7 +409,7 @@ export default function TemperatureGaugesPage() {
         metaTags={meta.metaTags}
         sections={sections}
         sources={sources}
-        backLink={{ href: "/knowledge/instrumentation", label: "Back to Instrumentation Hub" }}
+        backLink={{ href: "/knowledge/instrumentation", label: "Back to Smart Instrument Hub" }}
         documentVersion="Document Version 1.0 | Based on ASME B40.200, DIN 16195, instrumentationtools.com, and field experience"
         footerNote={undefined}
       />
