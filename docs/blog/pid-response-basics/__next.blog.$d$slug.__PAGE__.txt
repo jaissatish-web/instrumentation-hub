@@ -2,5 +2,5 @@
 2:I[68882,["/instrumentation-hub/_next/static/chunks/31losqdzc8iec.js","/instrumentation-hub/_next/static/chunks/14mrh2-p_w84d.js","/instrumentation-hub/_next/static/chunks/411_q_nstbm9s.js"],"default"]
 3:I[97367,["/instrumentation-hub/_next/static/chunks/31losqdzc8iec.js","/instrumentation-hub/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
 4:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"slug":"pid-response-basics"}],[["$","script","script-0",{"src":"/instrumentation-hub/_next/static/chunks/411_q_nstbm9s.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"AQP1kYHK3LGPNp3cFB6fm"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"slug":"pid-response-basics"}],[["$","script","script-0",{"src":"/instrumentation-hub/_next/static/chunks/411_q_nstbm9s.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"qHhGLRDJi-Y56vAc_Imp9"}
 5:null
